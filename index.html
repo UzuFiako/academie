@@ -604,6 +604,25 @@ textarea.inp{min-height:76px;resize:vertical}
     if (!document.getElementById("pwa-gap-css")){ const st = document.createElement("style"); st.id = "pwa-gap-css"; st.textContent = css; document.head.appendChild(st); }
   } catch(e){} }
   fix(); addEventListener("resize", fix); addEventListener("orientationchange", function(){ setTimeout(fix, 300); }); addEventListener("pageshow", fix);
+  /* Icône d'écran d'accueil installée avec une barre d'état transparente : une bande opaque derrière l'heure et la batterie
+     (plus de flou), sans avoir à réinstaller l'icône */
+  try { if (window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)){
+    const st = document.createElement("style"); st.textContent = "#sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg,#0E121B);z-index:2147483000;pointer-events:none}body.st-lock #sbar{background:#111424}";
+    document.head.appendChild(st); const add = function(){ if (!document.getElementById("sbar") && document.body){ const d = document.createElement("div"); d.id = "sbar"; document.body.appendChild(d); } };
+    if (document.body) add(); else document.addEventListener("DOMContentLoaded", add); } } catch(e){}
+})();
+/* Mise à jour automatique (version GitHub) : à chaque retour dans l'appli, on regarde si index.html a changé ; si oui, on recharge */
+window.ACADEMIE_VERSION = "2026.12.12-2";
+(function(){
+  if (!/^https?:$/.test(location.protocol) || /claude/i.test(location.hostname || "")) return;
+  let busy = false, last = 0;
+  function check(){ const now = Date.now(); if (busy || now - last < 8000) return; busy = true; last = now;
+    fetch("index.html?v=" + now, { cache:"no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){ busy = false; const m = /window\.ACADEMIE_VERSION = "([^"]+)"/.exec(t || "");
+      let tried = null; try { tried = sessionStorage.getItem("academie.upd"); } catch(e){}
+      if (m && m[1] !== window.ACADEMIE_VERSION && m[1] !== tried){ try { sessionStorage.setItem("academie.upd", m[1]); } catch(e){} try { if (window.PERSIST && window.PERSIST.flush) window.PERSIST.flush(); } catch(e){}
+        const n = document.createElement("div"); n.textContent = "✨ Nouvelle version de l'Académie : mise à jour…"; n.style.cssText = "position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);z-index:2147483001;padding:10px 16px;border-radius:999px;background:#6E4BF2;color:#fff;font:800 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)"; document.body.appendChild(n);
+        setTimeout(function(){ if ("serviceWorker" in navigator && navigator.serviceWorker.controller){ navigator.serviceWorker.getRegistration().then(function(rg){ if (rg) rg.update(); }).catch(function(){}); } location.reload(); }, 1600); } }, function(){ busy = false; }); }
+  addEventListener("load", function(){ setTimeout(check, 3000); }); document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
 })();
 </script>
 <!--COURS-->
