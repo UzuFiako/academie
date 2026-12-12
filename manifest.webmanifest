@@ -1,0 +1,17 @@
+{
+  "name": "Académie Mathias",
+  "short_name": "Académie",
+  "description": "Cours, révisions et studio de création : jeux 2D et 3D, modeleur 3D, animation.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E121B",
+  "theme_color": "#6E4BF2",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
