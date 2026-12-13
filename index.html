@@ -613,7 +613,7 @@ textarea.inp{min-height:76px;resize:vertical}
     if (document.body) add(); else document.addEventListener("DOMContentLoaded", add); } } catch(e){}
 })();
 /* Mise à jour automatique (version GitHub) : à chaque retour dans l'appli, on regarde si index.html a changé ; si oui, on recharge */
-window.ACADEMIE_VERSION = "2026.12.13-5";
+window.ACADEMIE_VERSION = "2026.12.13-7";
 (function(){
   if (!/^https?:$/.test(location.protocol) || /claude/i.test(location.hostname || "")) return;
   let busy = false, last = 0;
@@ -5310,6 +5310,7 @@ Object.assign(window.COURS_PLUS = window.COURS_PLUS || {}, {
               { t: "Étape 3 : le design modulaire", b: `<p>Au lieu de modéliser chaque maison, on fabrique des <b>pièces</b> de même taille : mur plein, mur à porte, mur à fenêtre, angle, toit, escalier. Elles s'emboîtent comme des briques sur une <b>grille</b> (3 m dans l'Académie).</p><ul><li>12 pièces + 5 styles = des dizaines de bâtiments.</li><li>Pour éviter la répétition : varie les fenêtres, les toits, la hauteur, les couleurs.</li><li>Les pièces étant petites et réutilisées, le jeu reste léger.</li></ul>` },
               { t: "Le faire dans l'Académie", b: `<ol><li><b>Studio de jeu</b> → nouveau jeu → modèle <b>Les Terres Brumeuses</b> (un monde ouvert déjà généré), ou une étape guidée <b>Un monde ouvert</b>.</li><li>Éditeur → onglet <b>🌍 Monde ouvert</b> : touche <b>🎲 Nouveau monde</b> autant de fois que tu veux (ou « Proposer 6 mondes » pour comparer), ◀ ▶ pour revenir, ★ pour garder tes préférés. Règle la <b>taille</b> (de 2 à 14 dalles de 64 m), la forme (île, continent, archipel), les rivières, le climat. Touche la carte pour poser <b>tes</b> villages et camps, puis <b>Appliquer</b>. Pour aller plus loin, <b>🖌 Pinceau</b> te laisse sculpter le relief et peindre tes biomes à la main.</li><li>Dans « Mes modèles », sème <b>tes</b> arbres, rochers ou maisons du Modeleur 3D sur le terrain.</li><li>Éditeur → onglet <b>🏘 Modulaire</b> : style, pièces, bâtiments assemblés, <b>Habiller mon blockout</b>, nature semée.</li></ol><p><b>Fluidité</b> : seules les dalles proches du joueur sont dessinées, et arbres/herbe sont fusionnés par dalle : c'est ce qui permet un grand monde sur téléphone.</p>${btn("🎮 Ouvrir le Studio de jeu")}` }
               ,{ t: "Le pinceau : sculpter ton monde à la main", b: `<p>Le générateur te donne un point de départ, le <b>pinceau</b> te laisse finir le travail comme un sculpteur. C'est ce que font les pros : générer, puis <i>retoucher à la main</i> les endroits importants.</p><ul><li><b>⛰ Monter / ⛏ Creuser</b> : maintiens le doigt (colline, montagne, vallée, lac : sous le niveau de la mer l'eau apparaît).</li><li><b>▬ Aplatir</b> : aplatit à la hauteur du point touché, parfait pour un plateau ou l'emplacement d'un village. <b>📏 Niveler</b> : aplatit à une hauteur que tu choisis (0 m = niveau de la mer).</li><li><b>≈ Lisser</b> adoucit, <b>🪨 Rugueux</b> crée des falaises et des rochers.</li><li><b>🎨 Peindre</b> : choisis un biome et peins-le où tu veux. <b>🧽 Effacer</b> rend la main au climat automatique.</li><li><b>＋ Mon biome</b> : invente le tien (couleur du sol, type d'arbres, quantité d'arbres, de rochers, de buissons, d'herbe) : marais, jungle, désert rouge, forêt enchantée…</li></ul><p>Règle la <b>taille</b> et les <b>bords doux</b> du pinceau. Deux doigts pour déplacer et zoomer, ↶ ↷ pour annuler, 🏔 pour voir le résultat en 3D, puis <b>✓ Appliquer</b>.</p><p>Si tu changes ensuite la graine ou la forme du monde, l'Académie te demande si tu veux garder tes retouches.</p>` }
+              ,{ t: "L'océan géant et les îles (jusqu'à 30 km)", b: `<p>Un seul terrain, c'est limité. Pour un <b>vrai</b> grand monde, on fait comme les pros : on crée d'abord le <b>monde</b> (un océan), puis on y <b>pose des îles</b> générées une par une.</p><ol><li>Onglet <b>🌍 Monde ouvert</b> → « <b>Créer un océan</b> » (de 500 m à ~30 km). Ou « Mettre mon monde dans un océan » : ton terrain devient la première île.</li><li>Sur la <b>carte du monde</b>, appuie sur <b>➕ Nouvelle île</b> : le générateur s'ouvre en dessous (graine, forme île / continent / archipel, taille, climat, pinceau, décor). Régénère à l'infini, puis <b>🏝 Poser cette île</b>.</li><li><b>Glisse l'île avec le doigt</b> pour la placer où tu veux. Touche une île pour la retoucher, la renommer (✏), la dupliquer (⧉) ou la retirer (🗑).</li></ol><p>Chaque île garde <b>son</b> relief, <b>ses</b> biomes, <b>son</b> décor retouché et <b>ses</b> lieux (villages, camps, repaires) ; quand tu la déplaces, tout bouge avec elle.</p><p><b>Attention à la taille :</b> l'océan est presque gratuit, ce sont les îles qui coûtent (chaque dalle d'île ajoute des milliers d'arbres et de rochers). À partir de 1 km, un gros téléphone ou un PC est conseillé ; au-delà de 5 km, garde peu d'îles, petites. Les îles ne peuvent pas se chevaucher et font 2 km au maximum chacune.</p>` }
             ],
             ex: [
               { t: "qcm", q: "Dans quel ordre travaillent les studios ?", o: ["Blockout, terrain procédural, design modulaire", "Décor fini, puis blockout", "Design modulaire, puis jouer", "Terrain, décor, puis réfléchir au parcours"], x: "On teste d'abord le parcours en gris, avant de passer du temps à faire joli." },
@@ -5938,7 +5939,7 @@ body.st-mission .st-panel{max-height:30vh}
       ['.st-tab[data-tab="add"]',"＋","Ajouter","Objets prêts, formes de base, texte 3D, <b>Mes modèles</b> (créés dans le Modeleur 3D) et import .obj."],
       ['.st-tab[data-tab="obj"]',"🎛","Objet","Couleur, matière, position / rotation / taille exactes. À côté de chaque valeur : sa <b>base</b> et un bouton « ↺ Base » pour y revenir. Pour un modèle : « Modifier dans le Modeleur »."],
       ['.st-tab[data-tab="world"]',"🌍","Mondes","Forêt, volcan, espace, ville néon… un décor complet en un geste."],
-      ['.st-tab[data-tab="ow"]',"🗺","Monde ouvert","Génère un grand monde (île ou continent) : relief, biomes, forêts, villages et camps ennemis, avec un aperçu vu du dessus."],
+      ['.st-tab[data-tab="ow"]',"🗺","Monde ouvert","Génère un grand monde : une île, un continent, ou un océan géant (jusqu'à 30 km) où tu poses et déplaces tes îles. Relief, biomes, forêts, villages et camps ennemis, avec une carte vue du dessus."],
       ['.st-tab[data-tab="kit"]',"🏘","Modulaire","Pièces de 3 m qui s'emboîtent (murs, portes, fenêtres, toits…), maisons assemblées, habillage du blockout et nature semée."],
       ['.st-tab[data-tab="env"]',"🌅","Décor","Ciel, soleil, brouillard, sol, et « Ma photo » pour poser ta 3D dans tes propres photos."],
       ['.st-tab[data-tab="list"]',"📚","Calques","La liste de tous les objets : cacher, verrouiller, sélection multiple."],
@@ -8683,10 +8684,12 @@ window.G3D_SRC = function(ST){
   ];
   WG.BIOMES = ["Plage", "Plaine", "Forêt", "Terres sèches", "Roche", "Neige", "Fond marin"];
   WG.def = function(){ return { seed:7, n:6, t:64, h:60, sea:0.12, rel:1, shape:0, forest:0.6, theme:0, zoom:1, warm:0, dry:0, riv:0, flat:[] }; };
-  WG.key = function(P){ return "w1:" + [P.seed, P.n, P.t, P.h, P.sea, P.rel, P.shape, P.forest, P.theme, P.zoom == null ? 1 : P.zoom, P.warm || 0, P.dry || 0, P.riv || 0].join(",") + ":" + (P.flat || []).map(function(f){ return f.map(function(v){ return Math.round(v * 10) / 10; }).join(","); }).join(";") + (P.ed ? ":" + P.ed : ""); };
+  WG.key = function(P){ return "w1:" + [P.seed, P.n, P.t, P.h, P.sea, P.rel, P.shape, P.forest, P.theme, P.zoom == null ? 1 : P.zoom, P.warm || 0, P.dry || 0, P.riv || 0].join(",") + ":" + (P.flat || []).map(function(f){ return f.map(function(v){ return Math.round(v * 10) / 10; }).join(","); }).join(";") + (P.ed || P.xd ? ":" + (P.ed || "") : "") + (P.xd ? ":" + P.xd : ""); };
   const PC = {};
-  WG.parse = function(key){ if (PC[key]) return PC[key]; const s = key.split(":"), a = s[1].split(",").map(Number);
-    const P = { seed:a[0], n:a[1], t:a[2], h:a[3], sea:a[4], rel:a[5], shape:a[6], forest:a[7], theme:a[8], zoom:isNaN(a[9]) ? 1 : a[9], warm:a[10] || 0, dry:a[11] || 0, riv:a[12] || 0, flat:s[2] ? s[2].split(";").map(function(q){ return q.split(",").map(Number); }) : [], ed:s[3] || "", key:key };
+  WG.parse = function(key){ if (PC[key]) return PC[key];
+    if (key.charAt(0) === "a"){ const q = key.split(":"); return (PC[key] = { arch:true, n:+q[1], t:64, wid:q[2] || "", h:60, seed:0, sea:0.12, rel:1, shape:0, forest:0.5, theme:0, zoom:1, warm:0, dry:0, riv:0, flat:[], ed:"", xd:"", key:key }); }
+    const s = key.split(":"), a = s[1].split(",").map(Number);
+    const P = { seed:a[0], n:a[1], t:a[2], h:a[3], sea:a[4], rel:a[5], shape:a[6], forest:a[7], theme:a[8], zoom:isNaN(a[9]) ? 1 : a[9], warm:a[10] || 0, dry:a[11] || 0, riv:a[12] || 0, flat:s[2] ? s[2].split(";").map(function(q){ return q.split(",").map(Number); }) : [], ed:s[3] || "", xd:s[4] || "", key:key };
     return (PC[key] = P); };
   WG.size = function(P){ return P.n * P.t; };
   /* ---- Retouches faites à la main : relief sculpté (décalages de hauteur par sommet de 4 m) et biomes peints (par case de 4 m).
@@ -8697,7 +8700,28 @@ window.G3D_SRC = function(ST){
   WG.edPack = function(E){ const d10 = new Int16Array(E.dh.length); for (let i = 0; i < d10.length; i++) d10[i] = Math.round(E.dh[i] * 10); return { id:E.id, n:E.n, h:rleI(d10), b:rleI(E.bm), cb:E.cb || [] }; };
   WG.edUnpack = function(o){ const nc = o.n * 16, nv = nc + 1, d10 = unI(o.h, nv * nv, Int16Array), dh = new Float32Array(nv * nv); for (let i = 0; i < dh.length; i++) dh[i] = d10[i] / 10; return { id:o.id, n:o.n, nc:nc, nv:nv, dh:dh, bm:unI(o.b, nc * nc, Uint8Array), cb:(o.cb || []).slice(0, WG.MAXCB) }; };
   WG.edReg = function(o){ if (!o || !o.id) return null; return WG.ED[o.id] || (WG.ED[o.id] = WG.edUnpack(o)); };
-  WG.reg = function(world){ if (world && world.ed) WG.edReg(world.ed); };
+  /* ---- Décor généré retouché à la main : arbres, rochers, buissons « pris » (un par un) et zones sans décor (cercles). Données dans scene.world.xd ---- */
+  WG.XD = {}; const XL = { tree:"t", rock:"r", bush:"b", grass:"g" }, XM = { tree:1, rock:2, bush:4, grass:8, house:16 };
+  WG.XMASK = XM;
+  WG.xdSign = function(x){ const q = JSON.stringify([x.ex || {}, x.z || []]); let h = 2166136261; for (let i = 0; i < q.length; i++){ h ^= q.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  WG.xdReg = function(x){ if (!x || !x.id) return null; const sg = x.sg || (x.sg = WG.xdSign(x)); let E = WG.XD[x.id]; if (E && E.sg === sg) return E;
+    E = { id:x.id, sg:sg, ex:{}, z:(x.z || []).map(function(q){ return q.slice(0, 4); }), tc:{} }; Object.keys(x.ex || {}).forEach(function(k){ E.ex[k] = new Set(String(x.ex[k]).split(",").filter(Boolean)); }); return (WG.XD[x.id] = E); };
+  WG.xdTile = function(P, tx, tz){ const E = P.xd ? WG.XD[P.xd] : null; if (!E) return null; const k = tx + "," + tz; if (E.tc[k]) return E.tc[k];
+    const t = P.t, x0 = (tx - P.n / 2) * t, z0 = (tz - P.n / 2) * t, zs = E.z.filter(function(q){ const cx = Math.max(x0, Math.min(x0 + t, q[0])), cz = Math.max(z0, Math.min(z0 + t, q[1])); return Math.hypot(q[0] - cx, q[1] - cz) < q[2]; }), ex = E.ex[k] || null;
+    return (E.tc[k] = { sig:!ex && !zs.length ? "" : WG.xdSign({ ex:ex ? Array.from(ex).sort() : 0, z:zs }), ex:ex, zs:zs }); };
+  /* ---- Monde-océan (archipel) : un grand océan de N×N dalles qui porte plusieurs îles. Chaque île est un petit monde « w1 » posé à un endroit
+     (gx, gz = dalle du coin, relative au centre du monde). Tout le reste (hauteur, biome, dalles, semis) délègue à l'île qui couvre la dalle. ---- */
+  WG.AR = {};
+  WG.arSign = function(w){ const q = JSON.stringify([w.n, (w.isl || []).map(function(i){ return [i.id, i.gx, i.gz, i.key, i.xd && i.xd.sg, i.ed && i.ed.id]; })]); let h = 2166136261; for (let i = 0; i < q.length; i++){ h ^= q.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  WG.arReg = function(w){ if (!w || !w.isl) return null; const wid = w.key.split(":")[2], sg = w.sga || (w.sga = WG.arSign(w)); let E = WG.AR[wid]; if (E && E.sg === sg) return E;
+    const N = w.n, map = new Int16Array(N * N).fill(-1), list = []; let hm = 20;
+    (w.isl || []).forEach(function(r){ if (r.ed) WG.edReg(r.ed); if (r.xd) WG.xdReg(r.xd); const P = WG.parse(r.key), gi = Math.round(r.gx + N / 2), gj = Math.round(r.gz + N / 2), L = { id:r.id, gi:gi, gj:gj, n:P.n, P:P, ox:(r.gx + P.n / 2) * 64, oz:(r.gz + P.n / 2) * 64 }; hm = Math.max(hm, P.h);
+      for (let j = 0; j < P.n; j++) for (let i = 0; i < P.n; i++){ const I = gi + i, J = gj + j; if (I >= 0 && J >= 0 && I < N && J < N) map[J * N + I] = list.length; } list.push(L); });
+    return (WG.AR[wid] = { sg:sg, N:N, map:map, list:list, h:hm }); };
+  WG.arIsl = function(P, I, J){ const E = WG.AR[P.wid]; if (!E || I < 0 || J < 0 || I >= E.N || J >= E.N) return null; const k = E.map[J * E.N + I]; return k < 0 ? null : E.list[k]; };
+  WG.arAt = function(P, x, z){ return WG.arIsl(P, Math.floor(x / P.t + P.n / 2), Math.floor(z / P.t + P.n / 2)); };
+  WG.hOf = function(P, I, J){ if (!P.arch) return P.h; const L = WG.arIsl(P, I, J); return L ? L.P.h : P.h; };
+  WG.reg = function(world){ if (world && world.ed) WG.edReg(world.ed); if (world && world.xd) WG.xdReg(world.xd); if (world && world.isl) WG.arReg(world); };
   function edOf(P){ const E = P.ed ? WG.ED[P.ed] : null; return E && E.n === P.n ? E : null; }
   function edH(E, P, x, z){ const S = P.n * P.t, r = P.t / 16, nc = E.nc, nv = E.nv; let u = (x + S / 2) / r, v = (z + S / 2) / r; u = Math.max(0, Math.min(nc, u)); v = Math.max(0, Math.min(nc, v));
     const i = Math.min(nc - 1, Math.floor(u)), j = Math.min(nc - 1, Math.floor(v)), fx = u - i, fz = v - j, D = E.dh, a = D[j * nv + i], b = D[j * nv + i + 1], c = D[(j + 1) * nv + i], d = D[(j + 1) * nv + i + 1];
@@ -8720,12 +8744,14 @@ window.G3D_SRC = function(ST){
     if (P.riv > 0){ const rv = Math.abs(G.fbm(u * 0.9, 6, v * 0.9, sd + 77, 3)), wd = 0.015 + 0.035 * P.riv, k = (1 - sstep(0, wd, rv)) * (1 - sstep(0.35, 0.85, e)) * sstep(-0.02, 0.06, e + 0.04); e += (-0.06 - e) * k; }
     return Math.max(e > 0 ? e * P.h : e * P.h * 0.35, -3.5);
   };
-  WG.height = function(x, z, P){ let y = WG.h0(x, z, P);
+  WG.height = function(x, z, P){ if (P.arch){ const L = WG.arAt(P, x, z); return L ? WG.height(x - L.ox, z - L.oz, L.P) : -3.5; }
+    let y = WG.h0(x, z, P);
     for (let i = 0; i < P.flat.length; i++){ const f = P.flat[i], d = Math.hypot(x - f[0], z - f[1]); if (d < f[2] * 1.7) y += (f[3] - y) * (1 - sstep(f[2] * 0.9, f[2] * 1.7, d)); }
     if (P.ed){ const E = edOf(P); if (E) y += edH(E, P, x, z); }
     return y; };
   /* Biome : altitude + température + humidité (deux autres bruits) */
   WG.biome = function(x, z, y, sl, P){
+    if (P.arch){ const L = WG.arAt(P, x, z); return L ? WG.biome(x - L.ox, z - L.oz, y, sl, L.P) : 6; }
     if (P.ed){ const E = edOf(P); if (E){ const v = edB(E, P, x, z); if (v) return v - 1; } }
     const T = WG.THEMES[P.theme] || WG.THEMES[0];
     if (y < -0.25) return 6; if (y < 0.9) return 0;
@@ -8736,7 +8762,12 @@ window.G3D_SRC = function(ST){
   };
   /* Dalle (tile) : 17×17 hauteurs + biome de chacune des 16×16 cases (mise en cache) */
   const TC = {}; let tcn = 0;
-  WG.tile = function(P, tx, tz){ const k = P.key + "|" + tx + "," + tz; if (TC[k]) return TC[k]; const miss = !!P.ed && !WG.ED[P.ed];
+  let TE = null;
+  WG.tile = function(P, tx, tz){
+    if (P.arch){ const L = WG.arIsl(P, tx, tz);
+      if (!L){ if (!TE){ const H = new Float32Array(289).fill(-3.5), B = new Uint8Array(256).fill(6), has = new Array(7 + WG.MAXCB).fill(0); has[6] = 1; TE = { H:H, B:B, has:has, R:16, t:64, first:6 }; } return Object.assign({}, TE, { x0:(tx - P.n / 2) * P.t, z0:(tz - P.n / 2) * P.t }); }
+      const T0 = WG.tile(L.P, tx - L.gi, tz - L.gj); return { H:T0.H, B:T0.B, has:T0.has, R:T0.R, x0:T0.x0 + L.ox, z0:T0.z0 + L.oz, t:T0.t, first:T0.first }; }
+    const k = P.key + "|" + tx + "," + tz; if (TC[k]) return TC[k]; const miss = !!P.ed && !WG.ED[P.ed];
     const R = 16, w = R + 1, t = P.t, x0 = (tx - P.n / 2) * t, z0 = (tz - P.n / 2) * t, H = new Float32Array(w * w), B = new Uint8Array(R * R), has = new Array(7 + WG.MAXCB).fill(0), cs = t / R;
     for (let j = 0; j <= R; j++) for (let i = 0; i <= R; i++) H[j * w + i] = WG.height(x0 + i * cs, z0 + j * cs, P);
     for (let j = 0; j < R; j++) for (let i = 0; i < R; i++){ const a = H[j * w + i], b = H[j * w + i + 1], c = H[(j + 1) * w + i], d = H[(j + 1) * w + i + 1], y = (a + b + c + d) / 4, sl = Math.max(Math.abs(b - a), Math.abs(c - a), Math.abs(d - b), Math.abs(d - c)) / cs;
@@ -8788,25 +8819,30 @@ window.G3D_SRC = function(ST){
   const KINDS = { tree:{ sp:6, id:1 }, rock:{ sp:9, id:2 }, bush:{ sp:5, id:3 }, grass:{ sp:2.3, id:4 } };
   const PROB = { tree:[0.1, 0.05, 0.8, 0.07, 0.06, 0.22, 0], rock:[0.06, 0.07, 0.08, 0.12, 0.55, 0.3, 0], bush:[0, 0.15, 0.3, 0.08, 0, 0, 0], grass:[0, 0.75, 0.55, 0.2, 0, 0, 0] };
   const IC = {}; let icn = 0;
-  WG.inst = function(P, tx, tz, kind){ const k = P.key + "|" + tx + "," + tz + "|" + kind; if (IC[k]) return IC[k]; const miss = !!P.ed && !WG.ED[P.ed], EE = P.ed ? edOf(P) : null;
+  const TM = new WeakMap();
+  WG.inst = function(P, tx, tz, kind){
+    if (P.arch){ const L = WG.arIsl(P, tx, tz); if (!L) return []; const src = WG.inst(L.P, tx - L.gi, tz - L.gj, kind), ox = L.ox, oz = L.oz, c = TM.get(src); if (c && c.ox === ox && c.oz === oz) return c.out;
+      const out = src.map(function(q){ const r = q.slice(); r[0] += ox; r[2] += oz; return r; }); TM.set(src, { ox:ox, oz:oz, out:out }); return out; }
+    const XT = P.xd ? WG.xdTile(P, tx, tz) : null, k = P.key + "|" + tx + "," + tz + "|" + kind + (XT && XT.sig ? "|" + XT.sig : ""); if (IC[k]) return IC[k]; const miss = (!!P.ed && !WG.ED[P.ed]) || (!!P.xd && !XT), EE = P.ed ? edOf(P) : null;
     const out = [], T = WG.tile(P, tx, tz), th = WG.THEMES[P.theme] || WG.THEMES[0];
-    if (kind === "house"){ const hs = WG.homes(P), x0 = T.x0, z0 = T.z0; hs.forEach(function(h){ if (h[0] >= x0 && h[0] < x0 + P.t && h[2] >= z0 && h[2] < z0 + P.t) out.push(h); }); }
+    if (kind === "house"){ const hs = WG.homes(P), x0 = T.x0, z0 = T.z0; hs.forEach(function(h){ if (h[0] >= x0 && h[0] < x0 + P.t && h[2] >= z0 && h[2] < z0 + P.t){ if (XT && XT.zs.some(function(Z){ return (Z[3] & 16) && Math.hypot(h[0] - Z[0], h[2] - Z[1]) < Z[2]; })) return; out.push(h); } }); }
     else { const K = KINDS[kind], rnd = G.rng(P.seed * 7919 + tx * 131 + tz * 977 + K.id * 31 + 1), n = Math.ceil(P.t / K.sp), pr = PROB[kind], fl = P.flat;
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++){
         const x = T.x0 + (i + rnd()) * K.sp, z = T.z0 + (j + rnd()) * K.sp, r1 = rnd(), r2 = rnd(), r3 = rnd(); if (x >= T.x0 + P.t || z >= T.z0 + P.t) continue;
+        if (XT){ if (XT.ex && XT.ex.has(XL[kind] + (j * n + i))) continue; if (XT.zs.length){ let zz = false; for (let q = 0; q < XT.zs.length; q++){ const Z = XT.zs[q]; if ((Z[3] & XM[kind]) && Math.hypot(x - Z[0], z - Z[1]) < Z[2]){ zz = true; break; } } if (zz) continue; } }
         const y = WG.hAt(T, x, z); if (y == null || y < 0.3) continue; const b = WG.cellBiome(T, x, z), cbd = b >= 7 && EE ? EE.cb[b - 7] : null; if (r1 >= (b < 7 ? pr[b] : cbd ? cbProb(kind, cbd) : 0)) continue;
         let ok = true; for (let q = 0; q < fl.length; q++){ const f = fl[q]; if (Math.hypot(x - f[0], z - f[1]) < f[2] * (kind === "grass" ? 0.5 : 1.0)){ ok = false; break; } } if (!ok) continue;
         const sl = Math.max(Math.abs((WG.hAt(T, Math.min(x + 1.2, T.x0 + P.t - 0.01), z) || y) - y), Math.abs((WG.hAt(T, x, Math.min(z + 1.2, T.z0 + P.t - 0.01)) || y) - y)) / 1.2; if (sl > (kind === "rock" ? 1.4 : 0.9)) continue;
-        if (kind === "tree"){ const ty = cbd ? cbTree(cbd, r2) : b === 0 ? 2 : b === 3 ? (r2 < 0.55 ? 3 : 4) : b === 4 ? (r2 < 0.5 ? 0 : 4) : b === 5 ? 0 : (th.t < -0.5 || y > P.h * 0.3 || r2 < 0.35) ? 0 : 1; out.push([x, y - 0.08, z, 0.8 + r3 * 0.8, r2 * 6.283, ty]); }
-        else if (kind === "rock") out.push([x, y, z, (b === 4 ? 0.8 + r3 * 2.6 : 0.4 + r3 * 1.1), r2 * 6.283, 0]);
-        else out.push([x, y - 0.02, z, 0.8 + r3 * 0.7, r2 * 6.283, 0]); }
+        if (kind === "tree"){ const ty = cbd ? cbTree(cbd, r2) : b === 0 ? 2 : b === 3 ? (r2 < 0.55 ? 3 : 4) : b === 4 ? (r2 < 0.5 ? 0 : 4) : b === 5 ? 0 : (th.t < -0.5 || y > P.h * 0.3 || r2 < 0.35) ? 0 : 1; out.push([x, y - 0.08, z, 0.8 + r3 * 0.8, r2 * 6.283, ty, j * n + i]); }
+        else if (kind === "rock") out.push([x, y, z, (b === 4 ? 0.8 + r3 * 2.6 : 0.4 + r3 * 1.1), r2 * 6.283, 0, j * n + i]);
+        else out.push([x, y - 0.02, z, 0.8 + r3 * 0.7, r2 * 6.283, 0, j * n + i]); }
     }
     if (miss) return out;
     if (icn++ > 2500){ Object.keys(IC).forEach(function(q){ delete IC[q]; }); icn = 0; }
     return (IC[k] = out); };
   /* Maisons des villages (un village = une zone aplanie de type 1) : anneau de maisons tournées vers la place */
   const HC = {};
-  WG.homes = function(P){ if (HC[P.key]) return HC[P.key]; const out = [], miss = !!P.ed && !WG.ED[P.ed];
+  WG.homes = function(P){ if (P.arch) return []; if (HC[P.key]) return HC[P.key]; const out = [], miss = !!P.ed && !WG.ED[P.ed];
     P.flat.forEach(function(f){ if (f[4] !== 1) return; const rnd = G.rng(Math.floor(f[0] * 7 + f[1] * 13) + P.seed), cnt = 5 + Math.floor(rnd() * 4), a0 = rnd() * 6.283;
       for (let i = 0; i < cnt; i++){ const a = a0 + i / cnt * 6.283 + (rnd() - 0.5) * 0.25, rr = f[2] * (0.55 + rnd() * 0.22), w = 5 + Math.floor(rnd() * 3), d = 4 + Math.floor(rnd() * 3), fl = rnd() < 0.3 ? 2 : 1, x = f[0] + Math.cos(a) * rr, z = f[1] + Math.sin(a) * rr;
         out.push([x, WG.height(x, z, P), z, Math.atan2(f[0] - x, f[1] - z), w, d, fl]); } });
@@ -8814,7 +8850,7 @@ window.G3D_SRC = function(ST){
   /* Ensemble des maillages à fusionner par couleur : kind -> couleur du thème */
   WG.SCAT = ["wood", "pine", "oak", "palm", "cactus", "rock", "bush", "grass", "hwall", "hroof", "hwood", "hglass"];
   WG.SRC = { wood:"tree", pine:"tree", oak:"tree", palm:"tree", cactus:"tree", rock:"rock", bush:"bush", grass:"grass", hwall:"house", hroof:"house", hwood:"house", hglass:"house" };
-  SHAPES.wterrain = function(o){ const a = o.wk.split("|"), P = WG.parse(a[0]), c = a[1].split(",").map(Number), b = +a[2], T = WG.tile(P, c[0], c[1]), R = T.R, w = R + 1, g = { P:[], N:[], I:null }, hs = 1 / P.h;
+  SHAPES.wterrain = function(o){ const a = o.wk.split("|"), P = WG.parse(a[0]), c = a[1].split(",").map(Number), b = +a[2], T = WG.tile(P, c[0], c[1]), R = T.R, w = R + 1, g = { P:[], N:[], I:null }, hs = 1 / WG.hOf(P, c[0], c[1]);
     const p = function(i, j){ return [i / R - 0.5, T.H[j * w + i] * hs, j / R - 0.5]; };
     for (let j = 0; j < R; j++) for (let i = 0; i < R; i++){ if (T.B[j * R + i] !== b) continue; const A = p(i, j), B2 = p(i + 1, j), C = p(i, j + 1), D = p(i + 1, j + 1); tri(g, A, C, B2); tri(g, B2, C, D); }
     if (!g.P.length) tri(g, [0, 0, 0], [0, 0, 0.001], [0.001, 0, 0]);
@@ -8869,7 +8905,7 @@ window.G3D_SRC = function(ST){
     attrs.forEach(function(a){ p[a] = gl.getAttribLocation(p, a); }); unis.forEach(function(u){ p[u] = gl.getUniformLocation(p, u); }); return p; }
   function nmat(m){ const i = m4.inv(m); return [i[0], i[4], i[8], i[1], i[5], i[9], i[2], i[6], i[10]]; }
   G.camEye = function(c){ if (c.eye) return c.eye; const cp = Math.cos(c.pitch); return [c.t[0] + c.d * cp * Math.sin(c.yaw), c.t[1] + c.d * Math.sin(c.pitch), c.t[2] + c.d * cp * Math.cos(c.yaw)]; };
-  G.camMats = function(c, asp){ const eye = G.camEye(c), P = m4.persp((c.fov || 50) * Math.PI / 180, asp, 0.05, 600), V = m4.look(eye, c.t, [0, 1, 0]); return { eye:eye, vp:m4.mul(P, V), P:P, V:V }; };
+  G.camMats = function(c, asp){ const eye = G.camEye(c), dd = c.eye ? 0 : (c.d || 10), nr = c.near || (dd ? Math.max(0.004, Math.min(60, dd * 0.0025)) : 0.05), fr = c.far || Math.max(600, dd * 9 + 500), P = m4.persp((c.fov || 50) * Math.PI / 180, asp, nr, fr), V = m4.look(eye, c.t, [0, 1, 0]); return { eye:eye, vp:m4.mul(P, V), P:P, V:V }; };
   G.AXC = [[0.94,0.27,0.27],[0.13,0.77,0.37],[0.23,0.51,0.96]];
 
   G.Renderer = function(cv){
@@ -9055,6 +9091,12 @@ window.G3D_SRC = function(ST){
     function un(z){ const v = [nx, ny, z, 1], o = [0,0,0,0]; for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) o[i] += inv[k * 4 + i] * v[k]; return [o[0] / o[3], o[1] / o[3], o[2] / o[3]]; }
     const a = un(-1), b = un(1), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; if (Math.abs(d[1]) < 1e-6) return null;
     const t = (hgt - a[1]) / d[1]; if (t < 0) return null; return [a[0] + d[0] * t, hgt, a[2] + d[2] * t];
+  };
+  /* Rayon depuis l'écran : origine (plan proche) + direction normalisée */
+  R.ray = function(x, y){
+    const r = this.cv.getBoundingClientRect(), nx = (x - r.left) / r.width * 2 - 1, ny = 1 - (y - r.top) / r.height * 2, inv = m4.inv(this.vp);
+    function un(z){ const v = [nx, ny, z, 1], o = [0,0,0,0]; for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) o[i] += inv[k * 4 + i] * v[k]; return [o[0] / o[3], o[1] / o[3], o[2] / o[3]]; }
+    const a = un(-1), b = un(1), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1; return { o:a, d:[d[0] / L, d[1] / L, d[2] / L] };
   };
   R.dispose = function(){ try { const e = this.gl.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } catch(e){} };
   G.sunDir = function(env){ const az = (env.sunAz == null ? 40 : env.sunAz) * Math.PI / 180, el = (env.sunEl == null ? 50 : env.sunEl) * Math.PI / 180; return [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)]; };
@@ -9249,35 +9291,42 @@ window.G3D_SRC(window.STUDIO);
       let sl = 0; [[7, 0], [-7, 0], [0, 7], [0, -7]].forEach(function(d){ sl = Math.max(sl, Math.abs(WG.h0(x + d[0], z + d[1], Q) - y) / 7); }); if (sl > 0.38) continue; C.push({ x:x, z:z, y:y, sl:sl }); }
     function far(c, md){ return pois.every(function(p){ return Math.hypot(p.x - c.x, p.z - c.z) >= md; }); }
     function pick(type, r, md, name, key){ let best = null, bs = -1e9; C.forEach(function(c){ if (!far(c, md)) return; const sc = (key ? key(c) : 0) - c.sl * 40 + rnd() * 6; if (sc > bs){ bs = sc; best = c; } }); if (!best) return null; const p = { type:type, x:best.x, z:best.z, y:Math.max(1.6, best.y), r:r, name:name }; pois.push(p); return p; }
-    if (!hasStart) pick(3, 14, 0, "Camp de départ", function(c){ return -Math.hypot(c.x, c.z) * 0.6; });
+    if (!hasStart && !o.nostart) pick(3, 14, 0, "Camp de départ", function(c){ return -Math.hypot(c.x, c.z) * 0.6; });
     for (let i = 0; i < o.towns; i++) pick(1, 26, S * 0.2, VNAMES[(Q.seed + i * 3) % VNAMES.length], function(c){ return Math.hypot(c.x, c.z) * 0.02 + rnd() * 20; });
     for (let i = 0; i < o.camps; i++) pick(2, 11, S * 0.14, CNAMES[(Q.seed + i) % CNAMES.length], function(c){ return rnd() * 20; });
     if (!cust.some(function(c){ return c.type === 4; })) pick(4, 16, S * 0.15, "Le repaire du gardien", function(c){ return c.y * 1.2 + Math.hypot(c.x, c.z) * 0.15; });
     return pois; };
+  /* Après avoir pris / gommé du décor : met à jour la signature des maillages des dalles touchées (seules celles-là sont reconstruites) */
+  W.owRetile = function(scene){ const WG = G.WG; if (!scene.world) return 0; WG.reg(scene.world); let n = 0;
+    (scene.objs || []).forEach(function(o){ if (o.prim !== "wscatter" || !o.wk) return; const a = o.wk.split("|"), P = WG.parse(a[0]), c = a[1].split(",").map(Number); let nw;
+      if (P.arch){ const L = WG.arIsl(P, c[0], c[1]); if (!L) return; const XT = WG.xdTile(L.P, c[0] - L.gi, c[1] - L.gj), isg = (a[3] || "").split("~")[0]; nw = a[0] + "|" + a[1] + "|" + a[2] + "|" + isg + (XT && XT.sig ? "~" + XT.sig : ""); }
+      else { const XT = WG.xdTile(P, c[0], c[1]); nw = a[0] + "|" + a[1] + "|" + a[2] + (XT && XT.sig ? "|" + XT.sig : ""); }
+      if (nw !== o.wk){ o.wk = nw; n++; } }); return n; };
   W.owClear = function(scene){
     const gids = (scene.groups || []).filter(function(g){ return g.world || g.owGen; }).map(function(g){ return g.id; });
     scene.objs = scene.objs.filter(function(ob){ return !(ob.wk || ob.owWater || (ob.group && gids.indexOf(ob.group) >= 0)); });
     scene.groups = (scene.groups || []).filter(function(g){ return !g.world && !g.owGen; });
     delete scene.world; };
   W.OWDEF = { seed:7, size:6, theme:0, relief:1, sea:0.12, shape:0, forest:0.6, towns:3, camps:3, view:2, height:60, detail:1, warm:0, dry:0, rivers:0, custom:[] };
-  W.owParams = function(o){ o = Object.assign({}, W.OWDEF, o || {}); const WG = G.WG, P0 = Object.assign(WG.def(), { seed:o.seed, n:o.size, theme:o.theme, rel:o.relief, sea:o.sea, shape:o.shape, forest:o.forest, h:o.height, zoom:Math.round(o.detail * o.size / 6 * 100) / 100, warm:o.warm, dry:o.dry, riv:o.rivers }); P0.flat = []; if (o.ed && o.ed.id && o.ed.n === o.size){ WG.edReg(o.ed); P0.ed = o.ed.id; } P0.key = WG.key(P0); return { o:o, Q0:WG.parse(P0.key) }; };
+  W.owParams = function(o){ o = Object.assign({}, W.OWDEF, o || {}); const WG = G.WG, P0 = Object.assign(WG.def(), { seed:o.seed, n:o.size, theme:o.theme, rel:o.relief, sea:o.sea, shape:o.shape, forest:o.forest, h:o.height, zoom:Math.round(o.detail * o.size / 6 * 100) / 100, warm:o.warm, dry:o.dry, riv:o.rivers }); P0.flat = []; if (o.ed && o.ed.id && o.ed.n === o.size){ WG.edReg(o.ed); P0.ed = o.ed.id; } if (o.xd && o.xd.id && o.xd.n === o.size){ WG.xdReg(o.xd); P0.xd = o.xd.id; } P0.key = WG.key(P0); return { o:o, Q0:WG.parse(P0.key) }; };
   /* Code du monde : une courte chaîne qu'on peut copier, envoyer à un ami, recoller plus tard */
   W.OWCODE = ["seed", "size", "shape", "sea", "relief", "height", "detail", "forest", "warm", "dry", "rivers", "theme", "towns", "camps", "view"];
   W.owCode = function(o){ o = Object.assign({}, W.OWDEF, o || {}); return "OW1-" + W.OWCODE.map(function(k){ return Math.round(o[k] * 1000) / 1000; }).join("-"); };
-  W.owDecode = function(str){ const m = String(str || "").trim().match(/^OW1-(.+)$/i); if (!m) return null; const a = m[1].split("-").map(Number); if (a.length < W.OWCODE.length || a.some(isNaN)) return null; const o = {}; W.OWCODE.forEach(function(k, i){ o[k] = a[i]; }); o.size = Math.max(2, Math.min(14, Math.round(o.size))); return o; };
+  W.owDecode = function(str){ const m = String(str || "").trim().match(/^OW1-(.+)$/i); if (!m) return null; const a = m[1].split("-").map(Number); if (a.length < W.OWCODE.length || a.some(isNaN)) return null; const o = {}; W.OWCODE.forEach(function(k, i){ o[k] = a[i]; }); o.size = Math.max(2, Math.min(32, Math.round(o.size))); return o; };
   W.openWorld = function(scene, opt){
-    const WG = G.WG, pr = W.owParams(opt), o = pr.o, Q0 = pr.Q0, pois = W.owPlan(Q0, o), edIn = o.ed && o.ed.id && o.ed.n === o.size ? o.ed : null; delete o.ed;
+    opt = Object.assign({}, opt); const sz0 = opt.size || W.OWDEF.size; if (!(opt.xd && opt.xd.id && opt.xd.n === sz0)) opt.xd = { id:ST.uid(), n:sz0, ex:{}, z:[] };
+    const WG = G.WG, pr = W.owParams(opt), o = pr.o, Q0 = pr.Q0, pois = W.owPlan(Q0, o), edIn = o.ed && o.ed.id && o.ed.n === o.size ? o.ed : null, xdIn = o.xd && o.xd.id && o.xd.n === o.size ? o.xd : null; delete o.ed; delete o.xd;
     const P = Object.assign({}, Q0, { flat:pois.map(function(p){ return [p.x, p.z, p.r, p.y, p.type]; }) }); P.key = WG.key(P); const Q = WG.parse(P.key);
     W.owClear(scene); if (!scene.groups) scene.groups = []; G.meshVer++;
     const gid = ST.uid(), th = WG.THEMES[o.theme] || WG.THEMES[0], S = Q.n * Q.t;
     scene.groups.push({ id:gid, name:"🌍 Monde ouvert (généré)", pos:[0,0,0], rot:[0,0,0], scl:[1,1,1], vis:true, lock:true, world:true });
     for (let tz = 0; tz < Q.n; tz++) for (let tx = 0; tx < Q.n; tx++){ const T = WG.tile(Q, tx, tz), cx = T.x0 + Q.t / 2, cz = T.z0 + Q.t / 2;
       WG.tileKinds(Q, tx, tz).forEach(function(kd){ const terr = kd[0] === "wterrain";
-        scene.objs.push({ id:ST.uid(), name:terr ? "Relief · " + WG.biomeName(Q, kd[1]) : "Décor semé · " + kd[1], prim:kd[0], pos:[cx, 0, cz], rot:[0,0,0], scl:terr ? [Q.t, Q.h, Q.t] : [1,1,1], color:terr ? WG.biomeColor(Q, kd[1]) : WG.color(Q, kd[1]), shin:terr ? 0.04 : 0.08, smooth:false, vis:true, lock:true, noShadow:true, group:gid, wk:Q.key + "|" + tx + "," + tz + "|" + kd[1] }); }); }
+        scene.objs.push({ id:ST.uid(), name:terr ? "Relief · " + WG.biomeName(Q, kd[1]) : "Décor semé · " + kd[1], prim:kd[0], pos:[cx, 0, cz], rot:[0,0,0], scl:terr ? [Q.t, Q.h, Q.t] : [1,1,1], color:terr ? WG.biomeColor(Q, kd[1]) : WG.color(Q, kd[1]), shin:terr ? 0.04 : 0.08, smooth:false, vis:true, lock:true, noShadow:true, group:gid, wk:Q.key + "|" + tx + "," + tz + "|" + kd[1] + (!terr && WG.xdTile(Q, tx, tz) && WG.xdTile(Q, tx, tz).sig ? "|" + WG.xdTile(Q, tx, tz).sig : "") }); }); }
     scene.objs.push({ id:ST.uid(), name:"Mer", prim:"plane", pos:[0, -0.06, 0], rot:[0,0,0], scl:[S * 3, 1, S * 3], color:th.water, alpha:0.8, shin:0.9, smooth:false, vis:true, lock:true, noShadow:true, owWater:true });
     const e = scene.env || (scene.env = {}); W.applySky(e, th.sky); e.ground = { show:false, color:th.col[6], y:0 }; e.grid = false; e.shadows = false;
     e.fog = { on:true, color:(W.SKIES[th.sky].fog && W.SKIES[th.sky].fog.color) || "#cfe9ff", d:Math.round(34.6 / (o.view * Q.t) * 100) / 100 };
-    scene.world = { key:Q.key, n:Q.n, t:Q.t, h:Q.h, view:o.view, o:o, ed:edIn || undefined, pois:pois.map(function(p){ return { type:p.type, x:Math.round(p.x * 10) / 10, y:Math.round(p.y * 10) / 10, z:Math.round(p.z * 10) / 10, r:p.r, name:p.name, custom:!!p.custom }; }) };
+    scene.world = { key:Q.key, n:Q.n, t:Q.t, h:Q.h, view:o.view, o:o, ed:edIn || undefined, xd:xdIn || undefined, pois:pois.map(function(p){ return { type:p.type, x:Math.round(p.x * 10) / 10, y:Math.round(p.y * 10) / 10, z:Math.round(p.z * 10) / 10, r:p.r, name:p.name, custom:!!p.custom }; }) };
     scene.cam = { yaw:0.7, pitch:0.55, d:S * 0.75, t:[0, 0, 0], fov:50 };
     /* Entités de jeu (seulement dans le Studio de jeu) */
     const GKk = window.GAMEKIT; if (opt && opt.ents !== false && GKk && GKk.addEnt){
@@ -9293,6 +9342,98 @@ window.G3D_SRC(window.STUDIO);
         else if (p.type === 4){ A("enemy", p.x, p.z, { kind:"boss_knight", boss:true, name:"Le Gardien du repaire" }); } });
     }
     return Q; };
+  /* ===== Monde-océan : un grand océan (jusqu'à ~30 km) qui porte des îles posées et déplaçables ===== */
+  W.ARMAX = 480;
+  function arRound(p){ return { type:p.type, x:Math.round(p.x * 10) / 10, y:Math.round(p.y * 10) / 10, z:Math.round(p.z * 10) / 10, r:p.r, name:p.name, custom:!!p.custom }; }
+  /* Une île = un mini-monde « w1 » : paramètres, retouches (ed), décor retouché (xd), lieux (pois) */
+  W.arIsland = function(o, ed, xd){
+    const WG = G.WG, o2 = Object.assign({}, o, { ed:ed || undefined, xd:xd || undefined }), pr = W.owParams(o2), Q0 = pr.Q0, oo = pr.o; delete oo.ed; delete oo.xd; delete oo.ents;
+    const pois = W.owPlan(Q0, oo), P = Object.assign({}, Q0, { flat:pois.map(function(p){ return [p.x, p.z, p.r, p.y, p.type]; }) }); P.key = WG.key(P);
+    return { Q:WG.parse(P.key), pois:pois.map(arRound), o:oo }; };
+  function arIsl(w, id){ const L = w && w.isl || []; for (let i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  W.arIsl = arIsl;
+  W.arCenter = function(r){ return [(r.gx + r.n / 2) * 64, (r.gz + r.n / 2) * 64]; };
+  /* Signatures + pois du monde : à appeler après chaque changement d'île */
+  W.arTouch = function(scene){ const w = scene.world, WG = G.WG; if (!w || !w.isl) return;
+    w.isl.forEach(function(r){ if (r.xd) r.xd.sg = WG.xdSign(r.xd); r.sg = (function(){ const q = r.key + "|" + (r.xd ? r.xd.sg : ""); let h = 2166136261; for (let i = 0; i < q.length; i++){ h ^= q.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); })(); });
+    w.sga = WG.arSign(w); delete WG.AR[w.key.split(":")[2]]; const E = WG.arReg(w); w.h = E ? E.h : 60;
+    w.pois = []; w.isl.forEach(function(r){ const c = W.arCenter(r); (r.pois || []).forEach(function(p){ w.pois.push({ type:p.type, x:Math.round((p.x + c[0]) * 10) / 10, y:p.y, z:Math.round((p.z + c[1]) * 10) / 10, r:p.r, name:p.name + (w.isl.length > 1 ? " · " + r.name : ""), custom:!!p.custom, isl:r.id }); }); }); };
+  /* Objets de la scène (dalles de relief + décor semé) d'une île */
+  W.arTiles = function(scene, r){
+    const WG = G.WG, w = scene.world, Pm = WG.parse(w.key), N = w.n, t = 64, gi = Math.round(r.gx + N / 2), gj = Math.round(r.gz + N / 2), Pk = WG.parse(r.key); WG.reg(w); let cnt = 0;
+    for (let tz = 0; tz < r.n; tz++) for (let tx = 0; tx < r.n; tx++){ const I = gi + tx, J = gj + tz, T = WG.tile(Pm, I, J); let mx = -9; for (let q = 0; q < T.H.length; q++) if (T.H[q] > mx) mx = T.H[q];
+      const XT = r.xd ? WG.xdTile(Pk, tx, tz) : null;
+      WG.tileKinds(Pm, I, J).forEach(function(kd){ const terr = kd[0] === "wterrain"; if (terr && mx < -3.3) return;
+        scene.objs.push({ id:ST.uid(), name:terr ? "Relief · " + WG.biomeName(Pk, kd[1]) : "Décor semé · " + kd[1], prim:kd[0], pos:[T.x0 + t / 2, 0, T.z0 + t / 2], rot:[0,0,0], scl:terr ? [t, Pk.h, t] : [1,1,1], color:terr ? WG.biomeColor(Pk, kd[1]) : WG.color(Pk, kd[1]), shin:terr ? 0.04 : 0.08, smooth:false, vis:true, lock:true, noShadow:true, group:w.gid, isl:r.id, wk:w.key + "|" + I + "," + J + "|" + kd[1] + "|" + r.sg + (!terr && XT && XT.sig ? "~" + XT.sig : "") }); cnt++; }); }
+    return cnt; };
+  W.arDropTiles = function(scene, id){ scene.objs = (scene.objs || []).filter(function(o){ return !(o.wk && o.isl === id); }); };
+  W.arDropStart = function(scene){ const old = (scene.groups || []).filter(function(g){ return g.ent && g.ent.type === "start"; }).map(function(g){ return g.id; }); if (!old.length) return; scene.objs = scene.objs.filter(function(ob){ return old.indexOf(ob.group) < 0; }); scene.groups = scene.groups.filter(function(g){ return old.indexOf(g.id) < 0; }); };
+  /* Entités de jeu d'une île : départ, villages, camps, gardien */
+  W.arEnts = function(scene, r, opt){
+    const GKk = window.GAMEKIT; if (!(opt && opt.ents !== false) || !GKk || !GKk.addEnt) return; const WG = G.WG, w = scene.world, Pm = WG.parse(w.key), c = W.arCenter(r), rr = G.rng(WG.parse(r.key).seed + 99);
+    const A = function(type, x, z, oo, dy){ const wx = x + c[0], wz = z + c[1], g = GKk.addEnt(scene, type, [wx, WG.height(wx, wz, Pm) + (dy || 0), wz], oo || {}); g.owGen = true; g.isl = r.id; return g; };
+    (r.pois || []).forEach(function(p, i){
+      if (p.type === 3){ W.arDropStart(scene); A("start", p.x, p.z, { ry:Math.round(Math.atan2(-p.x - c[0], -p.z - c[1]) * 180 / Math.PI) }); A("bonfire", p.x + 3, p.z + 1, { name:p.name });
+        A("note", p.x - 3, p.z + 2, { text:"Bienvenue dans le monde ouvert !\nExplore dans toutes les directions.\nLes villages (maisons) ont un feu de camp : repose-toi et sauvegarde.\nLes camps ennemis cachent des trésors. Le gardien t'attend dans son repaire." }); }
+      else if (p.type === 1){ A("bonfire", p.x + 1.5, p.z, { name:p.name }); A("npc", p.x - 2, p.z + 2, { name:"Habitant de " + p.name, text:"Bienvenue à " + p.name + ", voyageur.\nLes routes sont dangereuses : des camps de brigands se cachent dans les environs.\nLe gardien vit au plus haut de l'île… repose-toi près du feu avant d'y monter." }, 0); A("pickup", p.x + 3, p.z - 3, { kind:"flask" }); A("pickup", p.x - 4, p.z - 2, { kind:"coin" }); }
+      else if (p.type === 2){ const k = ["soldier", "archer", "knight", "brute"]; for (let q = 0; q < 3 + (i % 2); q++){ const a = q / 4 * 6.283 + rr(), d = 3 + rr() * 3; A("enemy", p.x + Math.cos(a) * d, p.z + Math.sin(a) * d, { kind:k[q % k.length], ry:Math.round(a * 57.3) }); } A("pickup", p.x, p.z, { kind:"soul", amount:200 }); A("crate", p.x + 4, p.z + 1, {}); }
+      else if (p.type === 4){ A("enemy", p.x, p.z, { kind:"boss_knight", boss:true, name:"Le Gardien du repaire" }); } }); };
+  /* Océan vide */
+  W.arNew = function(scene, opt){
+    opt = Object.assign({ size:96, theme:0, view:2 }, opt); const N = Math.max(8, Math.min(W.ARMAX, Math.round(opt.size / 2) * 2)), WG = G.WG, th = WG.THEMES[opt.theme] || WG.THEMES[0], wid = ST.uid(), gid = ST.uid(), S = N * 64;
+    W.owClear(scene); if (!scene.groups) scene.groups = []; if (!scene.objs) scene.objs = []; G.meshVer++;
+    scene.groups.push({ id:gid, name:"🌍 Monde-océan (généré)", pos:[0,0,0], rot:[0,0,0], scl:[1,1,1], vis:true, lock:true, world:true });
+    scene.objs.push({ id:ST.uid(), name:"Mer", prim:"plane", pos:[0, -0.06, 0], rot:[0,0,0], scl:[S * 1.6, 1, S * 1.6], color:th.water, alpha:0.8, shin:0.9, smooth:false, vis:true, lock:true, noShadow:true, owWater:true });
+    scene.objs.push({ id:ST.uid(), name:"Fond marin", prim:"plane", pos:[0, -3.52, 0], rot:[0,0,0], scl:[S * 1.6, 1, S * 1.6], color:th.col[6], shin:0.05, smooth:false, vis:true, lock:true, noShadow:true, owWater:true });
+    const e = scene.env || (scene.env = {}); W.applySky(e, th.sky); e.ground = { show:false, color:th.col[6], y:0 }; e.grid = false; e.shadows = false; e.fog = { on:true, color:(W.SKIES[th.sky].fog && W.SKIES[th.sky].fog.color) || "#cfe9ff", d:Math.round(34.6 / (opt.view * 64) * 100) / 100 };
+    scene.world = { arch:true, key:"a1:" + N + ":" + wid, n:N, t:64, h:60, view:opt.view, o:{ size:N, theme:opt.theme, view:opt.view }, isl:[], pois:[], gid:gid };
+    W.arTouch(scene); scene.cam = { yaw:0.7, pitch:0.55, d:Math.min(S * 0.4, 30000), t:[0, 0, 0], fov:50 }; return scene.world; };
+  W.arFree = function(w, n, gx, gz, ignore){ const h = w.n / 2; if (gx < -h || gz < -h || gx + n > h || gz + n > h) return false;
+    return (w.isl || []).every(function(r){ return r.id === ignore || gx + n + 1 <= r.gx || r.gx + r.n + 1 <= gx || gz + n + 1 <= r.gz || r.gz + r.n + 1 <= gz; }); };
+  W.arSpot = function(w, n, fx, fz, ignore, maxd){ fx = Math.round(fx); fz = Math.round(fz); if (W.arFree(w, n, fx, fz, ignore)) return [fx, fz];
+    for (let d = 1; d <= Math.min(w.n, maxd || w.n); d++){ for (let a = -d; a <= d; a++){ const c = [[fx + a, fz - d], [fx + a, fz + d], [fx - d, fz + a], [fx + d, fz + a]]; for (let k = 0; k < 4; k++) if (W.arFree(w, n, c[k][0], c[k][1], ignore)) return c[k]; } } return null; };
+  /* Ajoute une île générée au monde (position libre la plus proche du centre, ou demandée) */
+  W.arAdd = function(scene, o, opt){
+    opt = opt || {}; const w = scene.world; if (!w || !w.arch) return null; const n = Math.max(2, Math.min(32, Math.round((o && o.size) || 6))), sp = opt.gx != null ? [opt.gx, opt.gz] : W.arSpot(w, n, opt.fx != null ? opt.fx : -n / 2, opt.fz != null ? opt.fz : -n / 2); if (!sp || !W.arFree(w, n, sp[0], sp[1])) return null;
+    const first = !w.isl.length, xd = opt.xd && opt.xd.id && opt.xd.n === n ? opt.xd : { id:ST.uid(), n:n, ex:{}, z:[] }, oo = Object.assign({}, o, { size:n, nostart:opt.nostart != null ? opt.nostart : !first }), I = W.arIsland(oo, opt.ed, xd);
+    const rec = { id:ST.uid(), name:opt.name || ("Île " + (w.isl.length + 1)), gx:sp[0], gz:sp[1], n:n, o:I.o, ed:opt.ed || undefined, xd:xd, key:I.Q.key, pois:I.pois }; w.isl.push(rec); W.arTouch(scene); W.arTiles(scene, rec); W.arEnts(scene, rec, opt); G.WG.reg(w); return rec; };
+  /* Régénère une île (nouveaux réglages, relief sculpté, décor) : ses dalles et ses entités sont refaites, le reste est gardé */
+  W.arRegen = function(scene, rec, o, ed, xd, opt){
+    opt = opt || {}; const w = scene.world, n = Math.max(2, Math.min(32, Math.round(o.size || rec.n))); let gx = rec.gx, gz = rec.gz;
+    if (n !== rec.n){ const sp = W.arSpot(w, n, gx, gz, rec.id); if (!sp) return false; gx = sp[0]; gz = sp[1]; }
+    W.arDropTiles(scene, rec.id); if (!opt.keepEnts){ const gids = (scene.groups || []).filter(function(g){ return g.owGen && g.isl === rec.id && !(g.ent && g.ent.type === "start" && false); }).map(function(g){ return g.id; }); scene.objs = scene.objs.filter(function(ob){ return gids.indexOf(ob.group) < 0; }); scene.groups = scene.groups.filter(function(g){ return gids.indexOf(g.id) < 0; }); }
+    const xd2 = xd && xd.id && xd.n === n ? xd : { id:ST.uid(), n:n, ex:{}, z:[] }, oo = Object.assign({}, o, { size:n, nostart:rec.o.nostart }), I = W.arIsland(oo, ed, xd2);
+    rec.gx = gx; rec.gz = gz; rec.n = n; rec.o = I.o; rec.ed = ed || undefined; rec.xd = xd2; rec.key = I.Q.key; rec.pois = I.pois; W.arTouch(scene); W.arTiles(scene, rec); if (!opt.keepEnts) W.arEnts(scene, rec, opt); G.WG.reg(w); return true; };
+  /* Retouche des maillages de décor d'une île (arbres pris, zones sans décor) sans toucher au reste */
+  W.arRetile = function(scene, rec){ W.arTouch(scene); W.arDropTiles(scene, rec.id); W.arTiles(scene, rec); };
+  W.arMove = function(scene, rec, gx, gz){
+    const w = scene.world; if (!W.arFree(w, rec.n, gx, gz, rec.id)) return false; const dx = (gx - rec.gx) * 64, dz = (gz - rec.gz) * 64; if (!dx && !dz) return true;
+    (scene.groups || []).forEach(function(g){ if (g.isl === rec.id && !g.world){ g.pos[0] += dx; g.pos[2] += dz; } });
+    (scene.objs || []).forEach(function(o){ if (o.isl === rec.id && !o.wk && !o.group){ o.pos[0] += dx; o.pos[2] += dz; } });
+    W.arDropTiles(scene, rec.id); rec.gx = gx; rec.gz = gz; W.arTouch(scene); W.arTiles(scene, rec); return true; };
+  W.arDelete = function(scene, rec){
+    const w = scene.world; W.arDropTiles(scene, rec.id); const gids = (scene.groups || []).filter(function(g){ return g.isl === rec.id; }).map(function(g){ return g.id; });
+    scene.objs = scene.objs.filter(function(ob){ return !(ob.isl === rec.id && !ob.group) && gids.indexOf(ob.group) < 0; }); scene.groups = scene.groups.filter(function(g){ return gids.indexOf(g.id) < 0; });
+    w.isl = w.isl.filter(function(r){ return r.id !== rec.id; }); W.arTouch(scene); };
+  /* Change la taille de l'océan (les îles gardent leur place si elles rentrent) */
+  W.arResize = function(scene, N, opt){
+    const w = scene.world; N = Math.max(8, Math.min(W.ARMAX, Math.round(N / 2) * 2)); if (N === w.n) return true; const h = N / 2;
+    if (w.isl.some(function(r){ return r.gx < -h || r.gz < -h || r.gx + r.n > h || r.gz + r.n > h; })) return false;
+    w.isl.forEach(function(r){ W.arDropTiles(scene, r.id); }); const wid = w.key.split(":")[2], S = N * 64; delete G.WG.AR[wid]; w.n = N; w.key = "a1:" + N + ":" + wid; w.o.size = N; G.meshVer++;
+    scene.objs.forEach(function(o){ if (o.owWater){ o.scl = [S * 1.6, 1, S * 1.6]; } }); W.arTouch(scene); w.isl.forEach(function(r){ W.arTiles(scene, r); }); return true; };
+  W.arTheme = function(scene, theme){ const w = scene.world, th = G.WG.THEMES[theme] || G.WG.THEMES[0]; w.o.theme = theme; scene.objs.forEach(function(o){ if (o.owWater){ o.color = o.name === "Mer" ? th.water : th.col[6]; } });
+    const e = scene.env; W.applySky(e, th.sky); e.ground = { show:false, color:th.col[6], y:0 }; e.grid = false; e.shadows = false; e.fog = { on:true, color:(W.SKIES[th.sky].fog && W.SKIES[th.sky].fog.color) || "#cfe9ff", d:Math.round(34.6 / ((w.view || 2) * 64) * 100) / 100 }; };
+  /* Après avoir retiré une île : s'il n'y a plus de point de départ, on en remet un sur une île restante */
+  W.arEnsureStart = function(scene, opt){ const GKk = window.GAMEKIT, w = scene.world; if (!GKk || !GKk.addEnt || !(opt && opt.ents !== false) || !w || !w.isl || !w.isl.length) return; if ((scene.groups || []).some(function(g){ return g.ent && g.ent.type === "start"; })) return;
+    const WG = G.WG, Pm = WG.parse(w.key); let r = w.isl[0], p = null; w.isl.some(function(q){ const f = (q.pois || []).filter(function(z){ return z.type === 3; })[0] || (q.pois || []).filter(function(z){ return z.type === 1; })[0]; if (f){ r = q; p = f; return true; } return false; });
+    const c = W.arCenter(r); let x = p ? p.x : 0, z = p ? p.z : 0; const g = GKk.addEnt(scene, "start", [x + c[0], WG.height(x + c[0], z + c[1], Pm), z + c[1]], { ry:0 }); g.owGen = true; g.isl = r.id; };
+  /* Transforme un monde classique (une île) en monde-océan : l'île devient « Île principale » */
+  W.arFromWorld = function(scene, N, opt){
+    const w = scene.world; if (!w || w.arch) return null; const o = JSON.parse(JSON.stringify(w.o || {})), ed = w.ed, xd = w.xd, n = w.n, nm = "Île principale", th = o.theme || 0, view = w.view || 2, pre = [];
+    (scene.groups || []).forEach(function(g){ if (!g.world && !g.owGen) pre.push(g); });
+    const arc = W.arNew(scene, { size:Math.max(N, n + 4), theme:th, view:view }); const gx = -Math.ceil(n / 2), gz = gx, rec = W.arAdd(scene, Object.assign(o, { size:n }), { gx:gx, gz:gz, name:nm, ed:ed, xd:xd, ents:!(opt && opt.ents === false), nostart:false });
+    if (rec){ const c = W.arCenter(rec); if (c[0] || c[1]){ (scene.groups || []).forEach(function(g){ if (!g.world && !g.owGen && !g.ent){ g.pos[0] += c[0]; g.pos[2] += c[1]; } }); (scene.objs || []).forEach(function(ob){ if (!ob.group && !ob.wk && !ob.owWater){ ob.pos[0] += c[0]; ob.pos[2] += c[1]; } }); } }
+    return rec; };
   /* Aperçu 2D (comme la heightmap de la vidéo) : biomes + relief ombré + lieux importants */
   W.owPreview = function(cv, opt, mode, cur){
     const WG = G.WG, pr = W.owParams(opt), Q0 = pr.Q0, o = pr.o, N = cv.width, g = cv.getContext("2d"), im = g.createImageData(N, N), S = Q0.n * Q0.t, pois = W.owPlan(Q0, o), relief = mode === "relief", step = S / N;
@@ -9301,7 +9442,7 @@ window.G3D_SRC(window.STUDIO);
       let c; const water = b === 6 || y < 0.1;
       if (relief){ if (water){ const dp = Math.max(0, Math.min(1, -y / 3.5)); c = [0.1 + 0.08 * (1 - dp), 0.32 + 0.12 * (1 - dp), 0.55 + 0.15 * (1 - dp)]; } else { const v = Math.max(0.08, Math.min(1, y / (Q.h * 0.85))) * 0.85 + 0.1; c = [v, v, v]; if (Math.floor(y / ct) !== Math.floor(y2 / ct)) c = [c[0] * 0.55, c[1] * 0.55, c[2] * 0.55]; } }
       else { c = G.hex(WG.biomeColor(Q, b)); if (water){ const dp = Math.max(0, Math.min(1, -y / 3.5)); c = [0.12 + 0.1 * (1 - dp), 0.45 + 0.1 * (1 - dp), 0.7 + 0.1 * (1 - dp)]; } }
-      const k = (j * N + i) * 4; im.data[k] = Math.min(255, c[0] * 255 * sh); im.data[k + 1] = Math.min(255, c[1] * 255 * sh); im.data[k + 2] = Math.min(255, c[2] * 255 * sh); im.data[k + 3] = 255; }
+      const k = (j * N + i) * 4; im.data[k] = Math.min(255, c[0] * 255 * sh); im.data[k + 1] = Math.min(255, c[1] * 255 * sh); im.data[k + 2] = Math.min(255, c[2] * 255 * sh); im.data[k + 3] = o.clearSea && water ? (y < -1 ? 0 : 120) : 255; }
     g.putImageData(im, 0, 0);
     if (N >= 140){ g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(N - 8 - 64 / S * N, N - 8); g.lineTo(N - 8, N - 8); g.stroke(); g.fillStyle = "#fff"; g.font = "bold 10px sans-serif"; g.textAlign = "right"; g.fillText("64 m", N - 8, N - 12); }
     pois.forEach(function(p){ const x = (p.x / S + 0.5) * N, y = (p.z / S + 0.5) * N, rr = N >= 140 ? (p.type === 3 ? 6 : 5) : 3; g.fillStyle = ["", "#fde047", "#ef4444", "#22d3ee", "#a855f7", "#4ade80"][p.type]; g.strokeStyle = p.custom ? "#fff" : "#000"; g.lineWidth = p.custom ? 2.5 : 2; g.beginPath(); if (p.type === 5) g.rect(x - rr, y - rr, rr * 2, rr * 2); else g.arc(x, y, rr, 0, 6.283); g.fill(); g.stroke(); });
@@ -9332,7 +9473,7 @@ window.G3D_SRC(window.STUDIO);
   /* Hauteur du sol (terrains et montagnes compris) à un endroit */
   W.heightAt = function(scene, x, z){
     let h = (scene.env && scene.env.ground && scene.env.ground.y) || 0;
-    if (scene.world){ G.WG.reg(scene.world); const Pw = G.WG.parse(scene.world.key), hf = Pw.n * Pw.t / 2; if (Math.abs(x) < hf && Math.abs(z) < hf) h = Math.max(h, G.WG.height(x, z, Pw)); }
+    if (scene.world && scene.world.key){ G.WG.reg(scene.world); const Pw = G.WG.parse(scene.world.key), hf = Pw.n * Pw.t / 2; if (Math.abs(x) < hf && Math.abs(z) < hf) h = Math.max(h, G.WG.height(x, z, Pw)); }
     (scene.objs || []).forEach(function(o){
       if ((o.prim !== "terrain" && o.prim !== "mountain") || o.group || o.vis === false) return;
       const lx = (x - o.pos[0]) / o.scl[0], lz = (z - o.pos[2]) / o.scl[2]; if (Math.abs(lx) >= 0.5 || Math.abs(lz) >= 0.5) return;
@@ -9517,7 +9658,7 @@ window.G3D_SRC(window.STUDIO);
   function ctx(){ if (!actx){ const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); } if (actx && actx.state === "suspended") actx.resume(); return actx; }
 
   /* ---------- Historique (annuler / rétablir) ---------- */
-  function snap(){ hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); fut = []; updUndo(); }
+  function snap(){ hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); let tot = 0; for (let i = 0; i < hist.length; i++) tot += hist[i].length; while (hist.length > 6 && tot > 70e6){ tot -= hist.shift().length; } fut = []; updUndo(); }
   function undo(){ if (!hist.length) return; fut.push(JSON.stringify(S)); S = JSON.parse(hist.pop()); afterLoad(true); }
   function redo(){ if (!fut.length) return; hist.push(JSON.stringify(S)); S = JSON.parse(fut.pop()); afterLoad(true); }
   function updUndo(){ if (!root) return; const u = root.querySelector('[data-a="undo"]'), r = root.querySelector('[data-a="redo"]'); if (u) u.disabled = !hist.length; if (r) r.disabled = !fut.length; }
@@ -9591,6 +9732,7 @@ window.G3D_SRC(window.STUDIO);
   /* ---------- Rendu ---------- */
   function dirty(){ if (!raf && root) raf = requestAnimationFrame(frame); }
   function curCam(t){
+    if (UI.pv && !UI.playing && MODE === "game"){ const pc = pcam(); if (pc) return pc; UI.pv = null; }
     if (MODE === "anim" && (UI.playing || UI.film)){ const c = evalCam(t == null ? UI.t : t); if (c) return c; }
     return S.cam;
   }
@@ -9604,7 +9746,7 @@ window.G3D_SRC(window.STUDIO);
     size();
     try { R.render(S, curCam(), { helpers:!UI.playing && !rec, sel:UI.playing || rec ? {} : selMap(), gizmo:rec ? null : gizmo() }); } catch(e){ console.error(e); }
     if (MODE === "anim"){ drawOverlay(ov.getContext("2d"), ov.width, ov.height, UI.t, false); drawTL(); }
-    else { const x = ov.getContext("2d"); x.clearRect(0, 0, ov.width, ov.height); }
+    else if (UI.pv) drawPv(); else { const x = ov.getContext("2d"); x.clearRect(0, 0, ov.width, ov.height); }
     try { drawBones(); } catch(e){ console.error(e); }
   }
   let lastSz = "";
@@ -9831,7 +9973,7 @@ window.G3D_SRC(window.STUDIO);
   /* ---------- Gestes dans la vue 3D ---------- */
   function hitSel(idx){ const o = S.objs[idx]; if (!o || !UI.sel) return false; return UI.sel.t === "g" ? o.group === UI.sel.id : o.id === UI.sel.id; }
   function tapSelect(x, y){
-    const h = R.pick(S, curCam(), x, y, null); if (!h || h.idx == null || h.idx < 0){ if (UI.stamp) return stampAt(x, y); UI.sel = null; UI.key = null; refresh(); return; }
+    const h = R.pick(S, curCam(), x, y, null); if (!h || h.idx == null || h.idx < 0){ if (UI.stamp) return stampAt(x, y); if (WO() && !UI.multi){ const dh = decoPick(x, y); if (dh){ decoTake(dh); return; } } UI.sel = null; UI.key = null; refresh(); return; }
     if (UI.stamp) return stampAt(x, y);
     const o = S.objs[h.idx]; if (!o) return;
     if (UI.multi){ const k = o.group ? { t:"g", id:o.group } : { t:"o", id:o.id }; const i = UI.multi.findIndex(function(q){ return q.id === k.id; }); if (i >= 0) UI.multi.splice(i, 1); else UI.multi.push(k); refresh(); return; }
@@ -9844,7 +9986,7 @@ window.G3D_SRC(window.STUDIO);
     p[1] = W.heightAt(S, p[0], p[2]); addItem(UI.stamp, p, true);
   }
   function onDown(e){
-    if (rec) return; ptrs[e.pointerId] = { x:e.clientX, y:e.clientY }; view.setPointerCapture(e.pointerId); const ids = Object.keys(ptrs);
+    if (rec) return; if (UI.pv) exitPv(); ptrs[e.pointerId] = { x:e.clientX, y:e.clientY }; view.setPointerCapture(e.pointerId); const ids = Object.keys(ptrs);
     if (ids.length === 2){ if (UI.drag && UI.drag.kind !== "orbit" && UI.drag.snapped) commitDrag(); const a = ptrs[ids[0]], b = ptrs[ids[1]]; UI.drag = { kind:"two", d0:Math.hypot(a.x - b.x, a.y - b.y), cx:(a.x + b.x) / 2, cy:(a.y + b.y) / 2, cam:clone(S.cam) }; leaveFilm(); return; }
     if (ids.length > 2) return;
     stopPlay(); const x = e.clientX, y = e.clientY, base = { x0:x, y0:y, lx:x, ly:y, t0:Date.now(), moved:false };
@@ -9865,7 +10007,7 @@ window.G3D_SRC(window.STUDIO);
     if (!ptrs[e.pointerId]) { hover(e); return; } ptrs[e.pointerId] = { x:e.clientX, y:e.clientY };
     const d = UI.drag; if (!d) return; const ids = Object.keys(ptrs);
     if (d.kind === "two" && ids.length >= 2){ const a = ptrs[ids[0]], b = ptrs[ids[1]], dist = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      S.cam.d = ST.clamp(d.cam.d * d.d0 / Math.max(10, dist), 0.5, 300); panBy(d.cam, cx - d.cx, cy - d.cy); dirty(); return; }
+      S.cam.d = ST.clamp(d.cam.d * d.d0 / Math.max(10, dist), 0.04, 6000); panBy(d.cam, cx - d.cx, cy - d.cy); dirty(); return; }
     const x = e.clientX, y = e.clientY; if (!d.moved && Math.hypot(x - d.x0, y - d.y0) > 6) d.moved = true; if (!d.moved) return;
     if (d.kind === "bone"){ if (!d.snapped){ snap(); d.snapped = true; } const v = d.v0.slice(); v[0] = ST.clamp(Math.round(d.v0[0] + (y - d.y0) * 0.8), -180, 180); v[2] = ST.clamp(Math.round(d.v0[2] - (x - d.x0) * 0.8), -180, 180); setJ(d.g, d.id, v); hint("🦴 " + RGx.name(d.id) + " · plier " + v[0] + "° · pencher " + v[2] + "°", true); d.lx = x; d.ly = y; dirty(); return; }
     if (d.kind === "orbit"){ leaveFilm(); S.cam.yaw -= (x - d.lx) * 0.008; S.cam.pitch = ST.clamp(S.cam.pitch + (y - d.ly) * 0.006, -1.4, 1.5); }
@@ -9875,7 +10017,7 @@ window.G3D_SRC(window.STUDIO);
   }
   function panBy(c0, dx, dy){ const k = c0.d * 0.0019, yaw = c0.yaw, r = [Math.cos(yaw), 0, -Math.sin(yaw)], up = [-Math.sin(c0.pitch) * Math.sin(yaw), Math.cos(c0.pitch), -Math.sin(c0.pitch) * Math.cos(yaw)];
     S.cam.t = [c0.t[0] - r[0] * dx * k + up[0] * dy * k, c0.t[1] - r[1] * dx * k + up[1] * dy * k, c0.t[2] - r[2] * dx * k + up[2] * dy * k]; }
-  function leaveFilm(){ if (UI.film){ const c = MODE === "anim" && evalCam(UI.t); if (c) S.cam = clone(c); UI.film = false; const b = root.querySelector('[data-a="film"]'); if (b) b.classList.remove("on"); } }
+  function leaveFilm(){ if (UI.pv) exitPv(); if (UI.film){ const c = MODE === "anim" && evalCam(UI.t); if (c) S.cam = clone(c); UI.film = false; const b = root.querySelector('[data-a="film"]'); if (b) b.classList.remove("on"); } }
   function sn(v, st){ return UI.snap ? Math.round(v / st) * st : v; }
   function dragNode(d, x, y){
     const n = d.n, s = d.s, P0 = d.wp, GP = d.gp, tool = UI.tool;
@@ -9922,7 +10064,7 @@ window.G3D_SRC(window.STUDIO);
     autosave(); dirty();
   }
   function hover(e){ if (e.pointerType !== "mouse" || UI.drag) return; const gz = gizmo(); if (!gz) return; clearTimeout(hover.t); hover.t = setTimeout(function(){ const h = R.pick(S, curCam(), e.clientX, e.clientY, gz), v = h && h.giz ? h.giz : 0; if (v !== UI.hover){ UI.hover = v; dirty(); } }, 40); }
-  function onWheel(e){ e.preventDefault(); leaveFilm(); S.cam.d = ST.clamp(S.cam.d * Math.exp(e.deltaY * 0.0012), 0.5, 300); dirty(); clearTimeout(onWheel.t); onWheel.t = setTimeout(autosave, 400); }
+  function onWheel(e){ e.preventDefault(); leaveFilm(); S.cam.d = ST.clamp(S.cam.d * Math.exp(e.deltaY * 0.0012), 0.04, 6000); dirty(); clearTimeout(onWheel.t); onWheel.t = setTimeout(autosave, 400); }
 
   /* ---------- Actions sur les objets ---------- */
   function occupied(p){ return S.objs.some(function(o){ return !o.group && !o.lock && ["terrain","mountain","plane"].indexOf(o.prim) < 0 && Math.hypot(o.pos[0] - p[0], o.pos[2] - p[2]) < 0.7; }) || (S.groups || []).some(function(g){ return Math.hypot(g.pos[0] - p[0], g.pos[2] - p[2]) < 0.7; }); }
@@ -9969,7 +10111,7 @@ window.G3D_SRC(window.STUDIO);
   function frameSel(){
     const list = UI.sel ? nodeObjs() : S.objs.filter(function(o){ return o.vis !== false && !o.lock && o.prim !== "terrain" && o.prim !== "mountain"; }), b = G.worldBox(list.length ? list : S.objs, G.groupMap(S)); if (!b) return;
     const c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2], r = Math.max(0.4, Math.hypot(b[1][0] - b[0][0], b[1][1] - b[0][1], b[1][2] - b[0][2]) / 2);
-    leaveFilm(); S.cam.t = c; S.cam.d = ST.clamp(r / Math.sin((S.cam.fov || 50) * Math.PI / 360) * 1.05, 1, 200); autosave(); dirty();
+    leaveFilm(); S.cam.t = c; S.cam.d = ST.clamp(r / Math.sin((S.cam.fov || 50) * Math.PI / 360) * 1.05, 0.3, 5000); autosave(); dirty();
   }
   function groupSel(){
     const list = (UI.multi || []).slice(); if (list.length < 2){ ST.toast("Choisis au moins 2 éléments."); return; } snap();
@@ -10052,9 +10194,9 @@ window.G3D_SRC(window.STUDIO);
 `;
   function injectCSS(){ if (document.getElementById("d3-css")) return; const s = document.createElement("style"); s.id = "d3-css"; s.textContent = CSS; document.head.appendChild(s); }
   function tabs(){
-    if (MODE === "game") return [["game","🎮 Jeu"],["add","＋ Décor"],["ow","🌍 Monde ouvert"],["kit","🏘 Modulaire"],["obj","Objet"],["world","Mondes"],["env","Ambiance"],["list","Calques"]];
+    if (MODE === "game") return [["game","🎮 Jeu"],["view","📷 Caméra"],["add","＋ Décor"],["ow","🌍 Monde ouvert"],["kit","🏘 Modulaire"],["obj","Objet"],["world","Mondes"],["env","Ambiance"],["list","Calques"]];
     return MODE === "anim" ? [["anim","🎬 Animer"],["cam","🎥 Plans"],["film","🎞 Film"],["add","＋ Ajouter"],["obj","Objet"],["world","Mondes"],["env","Décor"],["list","Calques"]]
-      : [["add","＋ Ajouter"],["ow","🌍 Monde ouvert"],["kit","🏘 Modulaire"],["obj","Objet"],["world","Mondes"],["env","Décor"],["list","Calques"]];
+      : [["add","＋ Ajouter"],["view","📷 Caméra"],["ow","🌍 Monde ouvert"],["kit","🏘 Modulaire"],["obj","Objet"],["world","Mondes"],["env","Décor"],["list","Calques"]];
   }
   function build(){
     const title = MODE === "game" ? (GOPT.title || "Niveau") : MODE === "anim" ? "Studio d'animation" : "Atelier 3D";
@@ -10096,7 +10238,7 @@ window.G3D_SRC(window.STUDIO);
     else chip.classList.add("st-hide");
     const showQa = !!(n && !UI.multi && !UI.playing && MODE !== "anim"); stage.classList.toggle("hasqa", showQa);
     if (showQa){ qa.classList.remove("st-hide"); const col = UI.sel.t === "g" ? (partsOf(n.id)[0] || {}).color : n.color;
-      qa.innerHTML = '<button type="button" data-a="dup">' + IC("copy") + 'Copier</button><button type="button" data-a="ground">' + ic("ground") + 'Au sol</button><button type="button" data-a="qcol"><i class="sw" style="background:' + (col || "#888") + '"></i>Couleur</button>' + (MODE === "anim" ? '<button type="button" data-tab="anim">🎬<span>Animer</span></button>' : "") + '<button type="button" data-a="del">' + IC("trash") + "Suppr.</button>"; }
+      qa.innerHTML = '<button type="button" data-a="dup">' + IC("copy") + 'Copier</button><button type="button" data-a="ground">' + ic("ground") + 'Au sol</button><button type="button" data-a="qcol"><i class="sw" style="background:' + (col || "#888") + '"></i>Couleur</button>' + (n.pf && MODE !== "anim" ? '<button type="button" data-a="decorepl">🔁<span>Changer</span></button>' : "") + (MODE === "anim" ? '<button type="button" data-tab="anim">🎬<span>Animer</span></button>' : "") + '<button type="button" data-a="del">' + IC("trash") + "Suppr.</button>"; }
     else qa.classList.add("st-hide");
     const ban = root.querySelector(".d3-ban");
     ban.innerHTML = UI.stamp ? '<div class="d3-banner">Touche le sol pour poser : ' + esc(UI.stamp.indexOf("ent:") === 0 && GOPT && GOPT.stampName ? GOPT.stampName(UI.stamp.slice(4)) : (W.PREFABS[UI.stamp] || {}).n || (G.PRIMS.find(function(q){ return q[0] === UI.stamp; }) || ["", UI.stamp])[1]) + '<button type="button" data-a="stampoff">Terminer</button></div>' : "";
@@ -10118,8 +10260,8 @@ window.G3D_SRC(window.STUDIO);
   /* ---------- Panneaux ---------- */
   function refreshPanel(){
     const p = root && root.querySelector(".st-panel"); if (!p) return; let h = "";
-    try { if (MODE === "game" && UI.tab === "game") h = GOPT.panel(API); else { h = ({ add:pAdd, obj:pObj, world:pWorld, env:pEnv, list:pList, anim:pAnim, cam:pCam, film:pFilm, ow:pOW, kit:pKit })[UI.tab](); if (MODE === "game" && UI.tab === "obj" && GOPT.entPanel){ const n = node(); if (n) h = GOPT.entPanel(n, UI.sel, API) + h; } } } catch(e){ console.error(e); h = '<span class="st-muted">' + esc(e.message) + "</span>"; }
-    const sc = p.scrollTop; p.innerHTML = h; p.scrollTop = sc; if (UI.tab === "list") mountList(); if (UI.tab === "ow"){ owDraw(); owGalDraw(); }
+    try { if (MODE === "game" && UI.tab === "game") h = GOPT.panel(API); else { h = ({ add:pAdd, obj:pObj, world:pWorld, env:pEnv, list:pList, anim:pAnim, cam:pCam, film:pFilm, ow:pOW, kit:pKit, view:pView })[UI.tab](); if (MODE === "game" && UI.tab === "obj" && GOPT.entPanel){ const n = node(); if (n) h = GOPT.entPanel(n, UI.sel, API) + h; } } } catch(e){ console.error(e); h = '<span class="st-muted">' + esc(e.message) + "</span>"; }
+    const sc = p.scrollTop; p.innerHTML = h; p.scrollTop = sc; if (UI.tab === "list") mountList(); if (UI.tab === "ow"){ owDraw(); owGalDraw(); amDraw(); }
   }
   function pAdd(){
     return '<div class="st-row"><button type="button" class="st-b sm' + (UI.stampMode ? " on" : "") + '" data-a="stampmode">👆 Poser au doigt</button><span class="st-muted">' + (UI.stampMode ? "Choisis un élément puis touche le sol, autant de fois que tu veux." : "Touche un élément pour l'ajouter devant toi.") + "</span></div>" +
@@ -10156,7 +10298,7 @@ window.G3D_SRC(window.STUDIO);
     h += bl("Position", "pos", Bs.pos, 2, chg(n.pos, Bs.pos, 1e-3)) + xyz("pos", n.pos, 0.25) + bl("Rotation", "rot", Bs.rot.map(function(v){ return Math.round(angN(v)); }), 0, chg(n.rot, Bs.rot, 0.05)) + [0,1,2].map(function(i){ return sl("XYZ"[i] + " ° (" + Math.round(angN(Bs.rot[i])) + ")", "rot" + i, Math.round(angN(n.rot[i])), -180, 180, 1); }).join("") +
       bl("Taille", "scl", Bs.scl, 2, chg(n.scl, Bs.scl, 1e-3)) + sl("Tout ×", "uni", 1, 0.2, 3, 0.05, "uni") + xyz("scl", n.scl, 0.1) +
       (n.base && (chg(n.pos, Bs.pos, 1e-3) || chg(n.rot, Bs.rot, 0.05) || chg(n.scl, Bs.scl, 1e-3)) ? '<button type="button" class="st-b sm" data-a="tobase" data-k="all" style="justify-self:start">↺ Tout remettre comme à la base</button>' : "");
-    h += '<div class="st-sec">Actions</div><div class="st-row"><button type="button" class="st-b sm" data-a="dup">' + IC("copy") + 'Dupliquer</button><button type="button" class="st-b sm" data-a="repeat">Répéter…</button><button type="button" class="st-b sm" data-a="scatter">Disperser…</button><button type="button" class="st-b sm" data-a="ground">Poser au sol</button><button type="button" class="st-b sm" data-a="frame">Cadrer</button>' +
+    h += '<div class="st-sec">Actions</div><div class="st-row"><button type="button" class="st-b sm" data-a="dup">' + IC("copy") + 'Dupliquer</button><button type="button" class="st-b sm" data-a="repeat">Répéter…</button><button type="button" class="st-b sm" data-a="scatter">Disperser…</button><button type="button" class="st-b sm" data-a="ground">Poser au sol</button><button type="button" class="st-b sm" data-a="frame">Cadrer</button>' + (n.pf ? '<button type="button" class="st-b sm" data-a="decorepl">🔁 Changer de modèle</button>' : "") +
       '<button type="button" class="st-b sm" data-a="lock">' + ic(n.lock ? "unlock" : "lock") + (n.lock ? "Déverrouiller" : "Verrouiller") + "</button>" + (isG && n.model && MODE !== "game" ? '<button type="button" class="st-b sm pri" data-a="editmodel">✏️ Modifier dans le Modeleur</button>' : "") + (isG ? '<button type="button" class="st-b sm" data-a="ungroup">Dégrouper</button>' : "") + '<button type="button" class="st-b sm" data-a="del" style="color:#ff8a9b">' + IC("trash") + "Supprimer</button></div>";
     return h;
   }
@@ -10165,22 +10307,23 @@ window.G3D_SRC(window.STUDIO);
 
   /* ---------- Monde ouvert (générateur) et Décor modulaire ---------- */
   const OWBIO = ["Plage", "Plaine", "Forêt", "Sec", "Roche", "Neige", "Fond"];
-  function owS(){ if (!UI.ow){ UI.ow = Object.assign({}, W.OWDEF, S.world && S.world.o ? JSON.parse(JSON.stringify(S.world.o)) : {}); } if (!UI.ow.custom) UI.ow.custom = []; return UI.ow; }
+  function owS(){ if (!UI.ow){ const v = WV(); UI.ow = Object.assign({}, W.OWDEF, v && v.o ? JSON.parse(JSON.stringify(v.o)) : (isArch() ? { size:10 } : {})); delete UI.ow.nostart; } if (!UI.ow.custom) UI.ow.custom = []; return UI.ow; }
   function owX(){ if (!UI.owx) UI.owx = { mode:"biome", cur:null, hist:null, hi:0, gal:null, res:null, mdl:null, mcount:20, mscale:1, mbio:[1, 2] }; const x = UI.owx; if (!x.hist){ x.hist = [owS().seed]; x.hi = 0; } return x; }
   function owChip(f, v, label){ const o = owS(); return '<button type="button" class="st-b sm' + (Math.abs((+o[f]) - v) < 1e-6 ? " on" : "") + '" data-a="owset" data-k="' + f + ":" + v + '">' + label + "</button>"; }
   function owFmt(f, v){ if (f === "size") return (v * 64) + " m · " + (v * v * 64 * 64 / 1e6).toFixed(2) + " km²"; if (f === "height") return Math.round(v) + " m"; if (f === "towns" || f === "camps") return String(Math.round(v)); if (f === "sea" || f === "forest" || f === "dry" || f === "rivers" || f === "warm") return (v > 0 && f !== "sea" && f !== "forest" ? "+" : "") + Math.round(v * 100) + " %"; return (+v).toFixed(2); }
-  function owSl(label, f, mn, mx, st, hint){ const o = owS(); return '<label class="st-f">' + label + '<input type="range" data-ow="' + f + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + o[f] + '"><output>' + owFmt(f, o[f]) + "</output></label>" + (hint ? '<span class="st-muted" style="display:block;margin:-4px 0 6px">' + hint + "</span>" : ""); }
-  function owSame(){ if (!S.world) return false; const a = Object.assign({}, W.OWDEF, S.world.o || {}), b = owS(); return W.OWCODE.every(function(k){ return a[k] === b[k]; }) && JSON.stringify(a.custom || []) === JSON.stringify(b.custom || []); }
-  function pOW(){
-    const o = owS(), x = owX(), has = !!S.world, same = owSame(), fav = S.owFav || [], res = x.res, poisG = has ? S.world.pois || [] : [];
+  function owSl(label, f, mn, mx, st, hint){ const o = owS(); return '<label class="st-f">' + label + '<input type="range" data-ow="' + f + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + o[f] + '"><output>' + owFmt(f, o[f]) + "</output></label>" + (hint ? '<span class="st-muted" id="ow-h-' + f + '" style="display:block;margin:-4px 0 6px">' + hint + "</span>" : ""); }
+  function owWarn(sz){ const m = sz * 64; if (m >= 2000) return "⚠ <b>" + (m / 1000).toFixed(1) + " km de côté</b> : c'est énorme. <b>Conseillé sur un gros téléphone ou sur PC.</b> La génération prend quelques secondes ; dans le jeu, seul ce qui est proche s'affiche. Dézoome beaucoup pour tout voir."; if (m >= 1000) return "⚠ <b>" + (m / 1000).toFixed(1) + " km de côté</b> : <b>conseillé sur un gros téléphone ou sur PC</b> (ça peut ramer sur un petit téléphone). Le jeu n'affiche que ce qui est proche."; if (sz > 10) return "Assez grand : fluide sur ordinateur, parfois un peu lent sur petit téléphone (le jeu n'affiche que ce qui est proche)."; return "Chaque case de la grille fait 64 m. Plus grand = plus de terres à explorer (les reliefs gardent la même taille)."; }
+  function owSame(){ const V = WV(); if (!V) return false; const a = Object.assign({}, W.OWDEF, V.o || {}), b = owS(); return W.OWCODE.every(function(k){ return a[k] === b[k]; }) && JSON.stringify(a.custom || []) === JSON.stringify(b.custom || []); }
+  function pOWIsland(){
+    const A = isArch(), cur = A ? archCur() : null, V = WV(), o = owS(), x = owX(), has = A ? !!cur : !!V, same = owSame(), fav = S.owFav || [], res = x.res, poisG = WO() ? WO().pois || [] : [];
     const sz = o.size, big = sz > 10;
-    let h = '<div class="d3-how"><b>🌍 Atelier de monde ouvert</b><span>Un <b>générateur procédural</b> crée le relief avec du bruit (une carte de hauteurs), choisit les <b>biomes</b> selon l\'altitude et le climat, puis <b>sème</b> arbres, rochers, maisons. Tu peux <b>régénérer à l\'infini</b> jusqu\'à trouver le monde que tu aimes, puis le <b>retoucher</b> : poser tes propres villages, camps et plateaux, agrandir la carte, y mettre tes modèles.</span></div>';
+    let h = A ? "" : '<div class="d3-how"><b>🌍 Atelier de monde ouvert</b><span>Un <b>générateur procédural</b> crée le relief avec du bruit (une carte de hauteurs), choisit les <b>biomes</b> selon l\'altitude et le climat, puis <b>sème</b> arbres, rochers, maisons. Tu peux <b>régénérer à l\'infini</b> jusqu\'à trouver le monde que tu aimes, puis le <b>retoucher</b> : poser tes propres villages, camps et plateaux, agrandir la carte, y mettre tes modèles.</span></div>';
     /* 1. Carte */
-    h += '<div class="st-sec">1 · La carte du monde</div><canvas id="ow-cv" width="280" height="280" style="width:100%;max-width:420px;aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.18);touch-action:manipulation;display:block;margin:0 auto 8px"></canvas>' +
+    h += '<div class="st-sec">1 · ' + (A ? "Aperçu de l'île" : "La carte du monde") + '</div><canvas id="ow-cv" width="280" height="280" style="width:100%;max-width:420px;aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.18);touch-action:manipulation;display:block;margin:0 auto 8px"></canvas>' +
       '<div class="st-row"><button type="button" class="st-b sm' + (x.mode === "biome" ? " on" : "") + '" data-a="owmode" data-k="biome">🗺 Biomes</button><button type="button" class="st-b sm' + (x.mode === "relief" ? " on" : "") + '" data-a="owmode" data-k="relief">⛰ Relief (carte de hauteurs)</button></div>' +
       '<div id="ow-stats" class="st-muted" style="font-size:12px;line-height:1.55;margin:6px 0"></div>' +
       '<div class="st-muted" style="font-size:12px"><span style="color:#22d3ee">●</span> départ · <span style="color:#fde047">●</span> village · <span style="color:#ef4444">●</span> camp ennemi · <span style="color:#a855f7">●</span> repaire · <span style="color:#4ade80">■</span> plateau · contour blanc = posé par toi. <b>Touche la carte</b> pour poser un lieu.</div>' +
-      '<button type="button" class="st-b pri" data-a="owgen" style="margin-top:8px">' + (has ? (same ? "🌍 Régénérer ce monde" : "⚡ Appliquer les changements") : "🌍 Générer ce monde dans ma scène") + "</button>" + (has && !same ? '<span class="st-muted">Tu as modifié des réglages : la carte ci-dessus est le nouvel aperçu, ta scène n\'a pas encore changé.</span>' : "") + (has ? '<button type="button" class="st-b" data-a="owclear">🗑 Retirer le monde généré</button>' : "");
+      '<button type="button" class="st-b pri" data-a="owgen" style="margin-top:8px">' + (A ? (has ? (same ? "🏝 Régénérer cette île" : "⚡ Appliquer à « " + esc(cur.name) + " »") : "🏝 Poser cette île dans le monde") : has ? (same ? "🌍 Régénérer ce monde" : "⚡ Appliquer les changements") : "🌍 Générer ce monde dans ma scène") + "</button>" + (has && !same ? '<span class="st-muted">Tu as modifié des réglages : la carte ci-dessus est le nouvel aperçu, ta scène n\'a pas encore changé.</span>' : "") + (has ? (A ? '<button type="button" class="st-b" data-a="ardel" data-k="' + cur.id + '" style="color:#ff8a9b">🗑 Retirer cette île</button>' : '<button type="button" class="st-b" data-a="owclear">🗑 Retirer le monde généré</button>') : "");
     /* 2. Trouver son monde */
     h += '<div class="st-sec">2 · Trouver ton monde</div><div class="st-row"><button type="button" class="st-b pri" data-a="owroll">🎲 Nouveau monde</button><button type="button" class="st-b sm" data-a="owprev"' + (x.hi > 0 ? "" : " disabled") + '>◀</button><button type="button" class="st-b sm" data-a="onext"' + (x.hi < x.hist.length - 1 ? "" : " disabled") + '>▶</button></div>' +
       '<span class="st-muted">Graine n° <b>' + o.seed + '</b> · essai ' + (x.hi + 1) + "/" + x.hist.length + ' (◀ ▶ pour revenir en arrière). Les réglages restent, seule la forme change.</span>' +
@@ -10189,17 +10332,20 @@ window.G3D_SRC(window.STUDIO);
     if (fav.length) h += '<div class="st-sec">★ Mes mondes favoris</div><div class="st-row">' + fav.map(function(q, i){ return '<span style="display:inline-flex;gap:2px"><button type="button" class="st-b sm" data-a="owfav" data-k="' + i + '">★ ' + esc(q.name) + '</button><button type="button" class="st-b sm" data-a="owfavdel" data-k="' + i + '" style="color:#ff8a9b">✕</button></span>'; }).join("") + "</div>";
     h += '<div class="st-row"><button type="button" class="st-b sm" data-a="owcopy">📋 Copier le code du monde</button><button type="button" class="st-b sm" data-a="owpaste">📥 Coller un code</button></div><span class="st-muted">Le code (<code>' + W.owCode(o).slice(0, 26) + '…</code>) redonne exactement ce monde, même plus tard ou sur un autre appareil.</span>';
     /* 3. Taille et forme */
-    h += '<div class="st-sec">3 · Taille et forme</div>' + owSl("Taille du monde", "size", 2, 14, 1, big ? "⚠ Très grand : fluide sur ordinateur, parfois lent sur téléphone (le jeu n'affiche que ce qui est proche)." : "Chaque case de la grille fait 64 m. Plus grand = plus de terres à explorer (les reliefs gardent la même taille).") +
+    h += '<div class="st-sec">3 · Taille et forme</div>' + owSl("Taille du monde", "size", 2, 32, 1, owWarn(sz)) +
       '<div class="st-row">' + owChip("shape", 0, "🏝 Île") + owChip("shape", 1, "🗺 Continent") + owChip("shape", 2, "🌴 Archipel") + "</div>" +
       owSl("Niveau de la mer", "sea", 0, 0.35, 0.01) + owSl("Hauteur des montagnes", "height", 20, 140, 5) + owSl("Relief (reliefs marqués)", "relief", 0.3, 2, 0.05) + owSl("Taille des reliefs", "detail", 0.5, 2.5, 0.05, "Petite valeur = grandes régions, grande valeur = beaucoup de petites collines.") + owSl("Rivières", "rivers", 0, 1, 0.05);
     /* 4. Climat */
     h += '<div class="st-sec">4 · Climat et ambiance</div><div class="st-row">' + G.WG.THEMES.map(function(t, i){ return owChip("theme", i, t.e + " " + t.n); }).join("") + "</div>" + owSl("Température (froid ↔ chaud)", "warm", -0.5, 0.5, 0.05) + owSl("Sécheresse (humide ↔ désert)", "dry", -0.5, 0.5, 0.05) + owSl("Forêts", "forest", 0, 1, 0.05);
     /* 5. Pinceau */
-    const edS = has ? owEdStats(S.world.ed) : null;
+    const edS = has ? owEdStats(V.ed) : null;
     h += '<div class="st-sec">5 · Pinceau : sculpter et peindre</div><div class="d3-how"><b>🖌 Retouche à la main</b><span>Retouche ton monde comme un sculpteur : <b>monte</b> des montagnes, <b>creuse</b> des vallées et des lacs, <b>aplatis</b> un plateau, <b>lisse</b>, ajoute des falaises <b>rugueuses</b>, <b>peins</b> les biomes où tu veux, ou <b>invente les tiens</b> (marais, jungle, désert rouge…) avec leurs arbres, rochers et herbe.</span></div>' +
       (edS ? '<span class="st-muted">Tes retouches : <b>' + edS.sculpt + '</b> points de relief · <b>' + edS.paint + '</b> cases peintes · <b>' + edS.cb + '</b> biome(s) à toi.</span>' : "") +
-      '<button type="button" class="st-b pri" data-a="owsc" style="margin-top:6px">🖌 ' + (has ? "Ouvrir l'atelier de sculpture" : "Générer ce monde puis sculpter") + "</button>" + (edS ? '<button type="button" class="st-b sm" data-a="owedclear" style="color:#ff8a9b">↩ Retirer toutes mes retouches</button>' : "") +
+      '<button type="button" class="st-b pri" data-a="owsc" style="margin-top:6px">🖌 ' + (has ? "Ouvrir l'atelier de sculpture" : A ? "Pose d'abord l'île pour la sculpter" : "Générer ce monde puis sculpter") + "</button>" + (edS ? '<button type="button" class="st-b sm" data-a="owedclear" style="color:#ff8a9b">↩ Retirer toutes mes retouches</button>' : "") +
       '<span class="st-muted">Si tu changes ensuite la graine, la forme ou le relief, on te demandera si tu veux garder tes retouches.</span>';
+    const dS = has ? decoStats(V.xd) : null;
+    h += '<div class="d3-how" style="margin-top:8px"><b>🌲 Le décor généré, c\'est à toi aussi</b><span><b>Touche un arbre, un rocher ou un buisson</b> dans la vue 3D (zoome un peu : ils apparaissent près de toi) : il devient un objet à toi. Tu peux alors le <b>déplacer</b>, le <b>tourner</b>, l\'<b>agrandir</b>, le <b>supprimer</b>, ou le <b>remplacer</b> par un autre modèle ou par un de tes modèles (bouton 🔁 dans l\'onglet Objet). Pour vider une zone entière d\'un coup, ouvre le pinceau 🖌 et prends l\'outil <b>🌲 Sans décor</b>.</span></div>' +
+      (dS && (dS.taken || dS.zones) ? '<span class="st-muted">Décor retouché : <b>' + dS.taken + '</b> élément(s) pris en main · <b>' + dS.zones + '</b> zone(s) sans décor.</span><button type="button" class="st-b sm" data-a="owdecoclear" style="color:#ff8a9b">↩ Remettre tout le décor généré</button>' : "");
     /* 6. Lieux */
     const cust = o.custom || [];
     h += '<div class="st-sec">6 · Lieux importants</div>' + owSl("Villages au hasard", "towns", 0, 6, 1) + owSl("Camps ennemis au hasard", "camps", 0, 8, 1) +
@@ -10207,7 +10353,7 @@ window.G3D_SRC(window.STUDIO);
       '<div class="st-row">' + [["3", "🚩 Départ"], ["1", "🏘 Village"], ["2", "⛺ Camp"], ["4", "👹 Repaire"], ["5", "🟩 Plateau"]].map(function(q){ return '<button type="button" class="st-b sm" data-a="owplace" data-k="' + q[0] + '"' + (x.cur ? "" : " disabled") + ">" + q[1] + "</button>"; }).join("") + "</div>";
     if (cust.length) h += '<div class="st-muted" style="margin-top:6px">Mes lieux :</div>' + cust.map(function(c, i){ return '<div class="st-row" style="justify-content:space-between"><span>' + ["", "🏘", "⛺", "🚩", "👹", "🟩"][c.type] + " " + esc(c.name || "") + ' <span class="st-muted">(' + Math.round(c.x) + " ; " + Math.round(c.z) + ')</span></span><button type="button" class="st-b sm" data-a="owdel" data-k="' + i + '" style="color:#ff8a9b">Retirer</button></div>'; }).join("");
     /* 6. Affichage */
-    h += '<div class="st-sec">7 · Distance d\'affichage (dans le jeu)</div><div class="st-row">' + owChip("view", 2, "Proche (fluide)") + owChip("view", 3, "Normal") + owChip("view", 4, "Loin") + '</div><span class="st-muted">Comme dans les gros jeux, seules les dalles proches du joueur sont dessinées. Plus loin = plus joli mais plus lourd sur téléphone.</span>';
+    h += A ? "" : '<div class="st-sec">7 · Distance d\'affichage (dans le jeu)</div><div class="st-row">' + owChip("view", 2, "Proche (fluide)") + owChip("view", 3, "Normal") + owChip("view", 4, "Loin") + '</div><span class="st-muted">Comme dans les gros jeux, seules les dalles proches du joueur sont dessinées. Plus loin = plus joli mais plus lourd sur téléphone.</span>';
     /* 7. Visiter */
     if (has){ h += '<div class="st-sec">8 · Visiter ton monde</div><div class="st-row"><button type="button" class="st-b sm" data-a="owcam" data-k="over">🛰 Vue d\'ensemble</button>' + poisG.map(function(p, i){ return '<button type="button" class="st-b sm" data-a="owcam" data-k="' + i + '">' + ["", "🏘", "⛺", "🚩", "👹", "🟩"][p.type] + " " + esc(p.name) + "</button>"; }).join("") + "</div>";
       /* 8. Mes modèles */
@@ -10217,6 +10363,95 @@ window.G3D_SRC(window.STUDIO);
     h += '<div class="d3-how"><b>La méthode des pros en 3 étapes</b><span><b>1. Blockout</b> : des formes simples pour tester que le parcours est fun. <b>2. Terrain procédural</b> (cet onglet) : le générateur crée relief, biomes et lieux, et tu le retouches. <b>3. Design modulaire</b> (onglet 🏘) : quelques pièces qui s\'emboîtent bâtissent un village. Puis tes propres modèles, ennemis et règles.</span></div><span class="st-muted">Le monde apparaît dans « Calques » sous un seul groupe verrouillé. Régénérer remplace uniquement le monde généré, jamais tes ajouts ni tes modèles semés.</span>';
     return h;
   }
+  /* ---------- Monde-océan : carte du monde, liste des îles, sous-menu « île » ---------- */
+  function WO(){ return S.world && typeof S.world === "object" ? S.world : null; }
+  function isArch(){ const w = WO(); return !!(w && w.arch); }
+  function amS(){ if (!UI.am) UI.am = { sel:null, v:null, th:{}, N:78, ghost:null, seaC:"#2b78b0" }; return UI.am; }
+  function archCur(){ const a = amS(), w = WO(); return w && w.arch && a.sel ? W.arIsl(w, a.sel) : null; }
+  /* « Le monde de l'île en cours » : le vrai monde (monde classique) ou l'île sélectionnée présentée comme un petit monde */
+  function WV(){ const w = WO(); if (!w) return null; if (!w.arch) return w; const r = archCur(); if (!r) return null; return { _isl:r, key:r.key, n:r.n, t:64, h:r.o.height, o:r.o, ed:r.ed, xd:r.xd, pois:r.pois, view:w.view }; }
+  function amKm(N){ const km = N * 64 / 1000; return (km >= 10 ? km.toFixed(0) : km.toFixed(1)).replace(".0", "") + " km"; }
+  function amWarn(N){ const m = N * 64;
+    if (m >= 15000) return "⚠ <b>" + amKm(N) + " de côté</b> : un monde gigantesque. <b>Conseillé sur PC.</b> Garde peu d'îles (ou petites) : chaque île ajoute des milliers d'éléments à dessiner et la scène devient lourde à ouvrir.";
+    if (m >= 5000) return "⚠ <b>" + amKm(N) + " de côté</b> : <b>conseillé sur un gros téléphone ou sur PC</b>. L'océan lui-même ne coûte presque rien, ce sont les îles qui pèsent.";
+    if (m >= 1000) return "⚠ <b>" + amKm(N) + " de côté</b> : <b>conseillé sur un gros téléphone ou sur PC</b> si tu poses beaucoup d'îles.";
+    return "Un océan de " + amKm(N) + " : pose-y tes îles. Il se redimensionne quand tu veux tant que les îles rentrent."; }
+  function amLoadDraft(r){ UI.ow = Object.assign({}, W.OWDEF, JSON.parse(JSON.stringify(r.o))); delete UI.ow.nostart; UI.owx = null; }
+  function amNew(){ const a = amS(); a.sel = null; a.mode = "new"; UI.ow = Object.assign({}, W.OWDEF, { seed:Math.floor(Math.random() * 99999) + 1, size:10, theme:(WO() && WO().o && WO().o.theme) || 0, custom:[] }); UI.owx = null; refreshPanel(); }
+  function amPick(id){ const a = amS(), r = W.arIsl(WO(), id); if (!r) return; a.sel = id; a.mode = "edit"; amLoadDraft(r); refreshPanel(); }
+  function amV(){ const a = amS(), w = WO(); if (!a.v) a.v = { cx:0, cz:0, mpp:Math.max(1, w.n * 64 / 360) }; return a.v; }
+  function amThumb(r){ const a = amS(), k = r.key + "|" + (r.ed ? r.ed.id : ""); let t = a.th[r.id]; if (t && t.k === k) return t.cv;
+    const cv = document.createElement("canvas"); cv.width = cv.height = r.n > 14 ? 112 : 84; try { W.owPreview(cv, Object.assign({}, r.o, { ed:r.ed, clearSea:true }), "biome", null); } catch(e){ console.error(e); } a.th[r.id] = { k:k, cv:cv }; return cv; }
+  function amXY(e, cv){ const r = cv.getBoundingClientRect(), v = amV(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; }
+  function amW2S(cv, x, z){ const v = amV(); return [(x - v.cx) / v.mpp + cv.width / 2, (z - v.cz) / v.mpp + cv.height / 2]; }
+  function amS2W(cv, px, py){ const v = amV(); return [(px - cv.width / 2) * v.mpp + v.cx, (py - cv.height / 2) * v.mpp + v.cz]; }
+  function amDraw(){
+    const cv = root && root.querySelector("#am-cv"), w = WO(); if (!cv || !w || !w.arch) return; const a = amS(), v = amV(), g = cv.getContext("2d"); cv.width = 400; cv.height = 400;
+    if (!cv.__am){ cv.__am = 1; amBind(cv); }
+    g.fillStyle = "#0b1a2b"; g.fillRect(0, 0, 400, 400);
+    const tl = amW2S(cv, -w.n * 32, -w.n * 32), br = amW2S(cv, w.n * 32, w.n * 32); g.fillStyle = a.seaC; g.fillRect(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);
+    /* quadrillage : toutes les 1 km, 500 m, 100 m ou 64 m selon le zoom */
+    const gs = v.mpp * 40 > 5000 ? 5000 : v.mpp * 40 > 1000 ? 1000 : v.mpp * 40 > 400 ? 500 : v.mpp * 40 > 120 ? 100 : 64; g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 1; g.beginPath();
+    for (let x = Math.ceil((-w.n * 32) / gs) * gs; x <= w.n * 32; x += gs){ const p = amW2S(cv, x, 0)[0]; if (p >= 0 && p <= 400){ g.moveTo(p, Math.max(0, tl[1])); g.lineTo(p, Math.min(400, br[1])); } }
+    for (let z = Math.ceil((-w.n * 32) / gs) * gs; z <= w.n * 32; z += gs){ const p = amW2S(cv, 0, z)[1]; if (p >= 0 && p <= 400){ g.moveTo(Math.max(0, tl[0]), p); g.lineTo(Math.min(400, br[0]), p); } } g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 2; g.strokeRect(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);
+    let miss = 0;
+    (w.isl || []).forEach(function(r){ const gh = a.ghost && a.ghost.id === r.id ? a.ghost : null, gx = gh ? gh.gx : r.gx, gz = gh ? gh.gz : r.gz, p0 = amW2S(cv, gx * 64, gz * 64), sz = r.n * 64 / v.mpp; if (p0[0] > 400 || p0[1] > 400 || p0[0] + sz < 0 || p0[1] + sz < 0) return;
+      const key = r.key + "|" + (r.ed ? r.ed.id : ""); if (!a.th[r.id] || a.th[r.id].k !== key){ if (miss >= 8){ clearTimeout(amDraw.t); amDraw.t = setTimeout(amDraw, 30); return; } miss++; }
+      g.globalAlpha = gh ? 0.8 : 1; g.imageSmoothingEnabled = true; g.drawImage(amThumb(r), p0[0], p0[1], sz, sz); g.globalAlpha = 1;
+      g.strokeStyle = r.id === a.sel ? "#fde047" : "rgba(255,255,255,.35)"; g.lineWidth = r.id === a.sel ? 3 : 1; g.setLineDash(r.id === a.sel ? [] : [4, 4]); g.strokeRect(p0[0], p0[1], sz, sz); g.setLineDash([]);
+      if (sz > 46){ g.font = "bold 11px sans-serif"; g.textAlign = "left"; g.fillStyle = "#000"; g.fillText(r.name, p0[0] + 5, p0[1] + 15); g.fillStyle = "#fff"; g.fillText(r.name, p0[0] + 4, p0[1] + 14); } });
+    /* échelle */
+    const L = v.mpp * 80, nice = L > 5000 ? 5000 : L > 2000 ? 2000 : L > 1000 ? 1000 : L > 500 ? 500 : L > 200 ? 200 : L > 100 ? 100 : 50, pxL = nice / v.mpp; g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.moveTo(10, 386); g.lineTo(10 + pxL, 386); g.stroke(); g.fillStyle = "#fff"; g.font = "bold 11px sans-serif"; g.textAlign = "left"; g.fillText(nice >= 1000 ? (nice / 1000) + " km" : nice + " m", 10, 378);
+    if (!(w.isl || []).length){ g.fillStyle = "rgba(255,255,255,.9)"; g.font = "bold 14px sans-serif"; g.textAlign = "center"; g.fillText("Océan vide : ajoute ta première île ↓", 200, 200); } }
+  function amFit(){ const w = WO(), v = amV(); v.cx = 0; v.cz = 0; v.mpp = Math.max(1, w.n * 64 / 360); if (w.isl.length){ let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; w.isl.forEach(function(r){ x0 = Math.min(x0, r.gx * 64); z0 = Math.min(z0, r.gz * 64); x1 = Math.max(x1, (r.gx + r.n) * 64); z1 = Math.max(z1, (r.gz + r.n) * 64); }); v.cx = (x0 + x1) / 2; v.cz = (z0 + z1) / 2; v.mpp = Math.max(8, Math.max(x1 - x0, z1 - z0) * 1.25 / 380); } }
+  function amBind(cv){
+    const P = {}; let drag = null, pin = null;
+    cv.addEventListener("wheel", function(e){ e.preventDefault(); const v = amV(), w = WO(), xy = amXY(e, cv), b = amS2W(cv, xy[0], xy[1]); v.mpp = Math.max(2, Math.min(w.n * 64 / 100 + 40, v.mpp * (e.deltaY > 0 ? 1.15 : 1 / 1.15))); const c = amS2W(cv, xy[0], xy[1]); v.cx += b[0] - c[0]; v.cz += b[1] - c[1]; amDraw(); }, { passive:false });
+    cv.addEventListener("pointerdown", function(e){ try { cv.setPointerCapture(e.pointerId); } catch(_){} const xy = amXY(e, cv); P[e.pointerId] = xy; const ids = Object.keys(P);
+      if (ids.length === 2){ const q = ids.map(function(i){ return P[i]; }); pin = { d:Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]), mpp:amV().mpp }; drag = null; amS().ghost = null; return; }
+      const w = WO(), a = amS(), pw = amS2W(cv, xy[0], xy[1]); let hit = null; (w.isl || []).slice().reverse().some(function(r){ if (pw[0] >= r.gx * 64 && pw[0] <= (r.gx + r.n) * 64 && pw[1] >= r.gz * 64 && pw[1] <= (r.gz + r.n) * 64){ hit = r; return true; } return false; });
+      drag = hit ? { k:"isl", r:hit, x0:xy[0], y0:xy[1], dx:pw[0] / 64 - hit.gx, dz:pw[1] / 64 - hit.gz, moved:false } : { k:"pan", x0:xy[0], y0:xy[1], cx:amV().cx, cz:amV().cz, moved:false }; });
+    cv.addEventListener("pointermove", function(e){ if (!P[e.pointerId]) return; const xy = amXY(e, cv); P[e.pointerId] = xy; const ids = Object.keys(P), v = amV(), w = WO(), a = amS();
+      if (ids.length === 2 && pin){ const q = ids.map(function(i){ return P[i]; }), d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); v.mpp = Math.max(2, Math.min(w.n * 64 / 100 + 40, pin.mpp * pin.d / Math.max(10, d))); amDraw(); return; }
+      if (!drag) return; if (Math.hypot(xy[0] - drag.x0, xy[1] - drag.y0) > 5) drag.moved = true; if (!drag.moved) return;
+      if (drag.k === "pan"){ v.cx = drag.cx - (xy[0] - drag.x0) * v.mpp; v.cz = drag.cz - (xy[1] - drag.y0) * v.mpp; amDraw(); return; }
+      const pw = amS2W(cv, xy[0], xy[1]), gx = Math.round(pw[0] / 64 - drag.dx), gz = Math.round(pw[1] / 64 - drag.dz), sp = W.arFree(w, drag.r.n, gx, gz, drag.r.id) ? [gx, gz] : W.arSpot(w, drag.r.n, gx, gz, drag.r.id); if (sp) a.ghost = { id:drag.r.id, gx:sp[0], gz:sp[1] }; amDraw(); });
+    function up(e){ if (!P[e.pointerId]) return; delete P[e.pointerId]; if (Object.keys(P).length < 2) pin = null; const a = amS(), w = WO(); if (!drag) return; const d = drag; drag = null;
+      if (d.k === "isl"){ if (!d.moved){ a.ghost = null; amPick(d.r.id); return; } const gh = a.ghost; a.ghost = null; if (gh && (gh.gx !== d.r.gx || gh.gz !== d.r.gz)){ snap(); if (W.arMove(S, d.r, gh.gx, gh.gz)){ changed(); ST.toast("🏝 « " + d.r.name + " » déplacée"); } } refreshPanel(); }
+      else if (!d.moved){ a.sel = null; a.mode = "world"; refreshPanel(); } }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
+  function arNewOcean(){ const a = amS(); snap(); W.arNew(S, { size:a.N, theme:0, view:2 }); a.sel = null; a.mode = "world"; a.v = null; a.th = {}; UI.ow = null; UI.owx = null; changed(); refreshPanel(); ST.toast("🌊 Océan créé : pose ta première île"); }
+  function pArch(){
+    const w = WO(), a = amS(), cur = archCur(), L = w.isl || []; let h = '<div class="d3-how"><b>🌊 Monde-océan</b><span>Un <b>océan géant</b> (jusqu\'à ~30 km) sur lequel tu <b>poses des îles</b>. Chaque île est générée par le générateur (graine, forme, biomes, pinceau, décor…) puis tu la <b>déplaces au doigt</b> sur la carte du monde. Un « monde » = l\'océan + toutes tes îles, continents et archipels.</span></div>';
+    h += '<div class="st-sec">🌍 La carte du monde</div><canvas id="am-cv" width="400" height="400" style="width:100%;max-width:520px;aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.18);touch-action:none;display:block;margin:0 auto 8px"></canvas>' +
+      '<div class="st-muted" style="font-size:12px">👆 <b>Touche une île</b> pour la choisir · <b>glisse une île</b> pour la déplacer · glisse le fond pour te promener · pince / molette pour zoomer · cadre jaune = île choisie.</div>' +
+      '<div class="st-row"><button type="button" class="st-b pri" data-a="aradd">➕ Nouvelle île</button><button type="button" class="st-b sm" data-a="arfit">🔎 Tout voir</button><button type="button" class="st-b sm" data-a="arover">🛰 Vue 3D du monde</button></div>';
+    /* Mes îles */
+    h += '<div class="st-sec">🏝 Mes îles (' + L.length + ')</div>';
+    if (!L.length) h += '<span class="st-muted">Aucune île pour l\'instant. Appuie sur « Nouvelle île » : le générateur s\'ouvre juste en dessous.</span>';
+    h += L.map(function(r){ const sh = ["🏝 Île", "🗺 Continent", "🌴 Archipel"][r.o.shape] || "🏝 Île", on = r.id === a.sel; return '<div class="st-row" style="justify-content:space-between;align-items:center;padding:6px 8px;border-radius:12px;border:1px solid ' + (on ? "#fde047" : "rgba(255,255,255,.12)") + ';margin:4px 0"><button type="button" class="st-b sm' + (on ? " on" : "") + '" data-a="arsel" data-k="' + r.id + '" style="flex:1;text-align:left">' + esc(r.name) + ' <span class="st-muted">· ' + sh + " · " + (r.n * 64) + ' m</span></button><button type="button" class="st-b sm" data-a="arcam" data-k="' + r.id + '" aria-label="Aller voir">🎯</button><button type="button" class="st-b sm" data-a="arren" data-k="' + r.id + '" aria-label="Renommer">✏</button><button type="button" class="st-b sm" data-a="ardup" data-k="' + r.id + '" aria-label="Dupliquer">⧉</button><button type="button" class="st-b sm" data-a="ardel" data-k="' + r.id + '" style="color:#ff8a9b" aria-label="Retirer">🗑</button></div>'; }).join("");
+    let tiles = 0; L.forEach(function(r){ tiles += r.n * r.n; }); if (tiles > 2500) h += '<span class="st-muted" style="color:#fbbf24">⚠ ' + tiles + ' dalles d\'île au total : c\'est lourd. Un PC ou un gros téléphone est conseillé ; au-delà de 6 000 dalles, ouvre-le plutôt sur PC.</span>';
+    /* Le monde (océan) */
+    h += '<div class="st-sec">🌊 L\'océan</div><label class="st-f">Taille de l\'océan<input type="range" data-am="N" min="8" max="' + W.ARMAX + '" step="2" value="' + a.N + '"><output>' + amKm(a.N) + '</output></label><span class="st-muted" id="am-warn" style="display:block;margin:-4px 0 6px">' + amWarn(a.N) + "</span>" +
+      '<div class="st-row">' + [[2000, "2 km"], [5000, "5 km"], [10000, "10 km"], [20000, "20 km"], [30000, "30 km"]].map(function(q){ return '<button type="button" class="st-b sm' + (Math.round(q[0] / 64 / 2) * 2 === a.N ? " on" : "") + '" data-a="arN" data-k="' + Math.round(q[0] / 64 / 2) * 2 + '">' + q[1] + "</button>"; }).join("") + "</div>" +
+      (a.N !== w.n ? '<button type="button" class="st-b pri" data-a="arsize">↔ Passer l\'océan de ' + amKm(w.n) + " à " + amKm(a.N) + "</button>" : '<span class="st-muted">Taille actuelle : <b>' + amKm(w.n) + "</b> de côté.</span>") +
+      '<div class="st-muted" style="margin-top:6px">Ambiance de l\'océan et du ciel :</div><div class="st-row">' + G.WG.THEMES.map(function(t, i){ return '<button type="button" class="st-b sm' + ((w.o && w.o.theme) === i ? " on" : "") + '" data-a="artheme" data-k="' + i + '">' + t.e + " " + t.n + "</button>"; }).join("") + "</div>" +
+      '<div class="st-muted" style="margin-top:6px">Distance d\'affichage dans le jeu :</div><div class="st-row">' + [[2, "Proche (fluide)"], [3, "Normal"], [4, "Loin"]].map(function(q){ return '<button type="button" class="st-b sm' + ((w.view || 2) === q[0] ? " on" : "") + '" data-a="arview" data-k="' + q[0] + '">' + q[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="st-row"><button type="button" class="st-b sm" data-a="arflat" style="color:#ff8a9b">🗑 Retirer ce monde-océan</button></div>';
+    /* Sous-menu : le générateur d'île */
+    h += '<div class="st-sec" style="margin-top:14px">🏝 ' + (cur ? "Île choisie : " + esc(cur.name) : a.mode === "new" ? "Nouvelle île" : "Générateur d'île") + '</div>';
+    if (!cur && a.mode !== "new") h += '<div class="d3-how"><b>Choisis une île, ou crées-en une</b><span>Touche une île sur la carte ou dans la liste pour la retoucher (relief, biomes, décor, lieux), ou appuie sur « ➕ Nouvelle île » pour générer la tienne : graine au hasard, forme île / continent / archipel, taille jusqu\'à 2 km. Tu peux la régénérer à l\'infini avant de la poser.</span></div>';
+    else h += pOWIsland();
+    return h; }
+  /* Choix du type de monde (quand il n'y a pas encore de monde-océan) */
+  function pArchStart(){
+    const a = amS(), w = WO(); let h = '<div class="d3-how"><b>🌊 Un océan géant avec des îles ?</b><span>Au lieu d\'un seul terrain, crée un <b>océan jusqu\'à ~30 km</b> et pose-y autant d\'<b>îles, continents ou archipels</b> que tu veux : chacun généré, retouché, puis <b>déplacé où tu veux</b> sur une grande carte du monde.' + (w ? " Ton monde actuel deviendra la première île." : "") + '</span></div>';
+    h += '<label class="st-f">Taille de l\'océan<input type="range" data-am="N" min="8" max="' + W.ARMAX + '" step="2" value="' + a.N + '"><output>' + amKm(a.N) + '</output></label><span class="st-muted" id="am-warn" style="display:block;margin:-4px 0 6px">' + amWarn(a.N) + "</span>" +
+      '<div class="st-row">' + [[2000, "2 km"], [5000, "5 km"], [10000, "10 km"], [20000, "20 km"], [30000, "30 km"]].map(function(q){ return '<button type="button" class="st-b sm' + (Math.round(q[0] / 64 / 2) * 2 === a.N ? " on" : "") + '" data-a="arN" data-k="' + Math.round(q[0] / 64 / 2) * 2 + '">' + q[1] + "</button>"; }).join("") + "</div>" +
+      (w ? '<button type="button" class="st-b pri" data-a="arfrom" style="margin-top:6px">🌊 Mettre mon monde dans un océan de ' + amKm(a.N) + '</button><button type="button" class="st-b" data-a="arnew">🌊 Océan vide de ' + amKm(a.N) + ' (remplace mon monde)</button>' : '<button type="button" class="st-b pri" data-a="arnew" style="margin-top:6px">🌊 Créer un océan de ' + amKm(a.N) + "</button>") + '<span class="st-muted">Ou reste sur un seul terrain (monde classique) avec le générateur juste en dessous.</span>';
+    return h; }
+  function pOW(){ if (isArch()) return pArch(); return pArchStart() + '<div class="st-sec" style="margin-top:14px">🏝 Monde classique (un seul terrain)</div>' + pOWIsland(); }
   function owDraw(fast){
     const cv = root && root.querySelector("#ow-cv"); if (!cv) return; const x = owX(), o = owS();
     if (!cv.__ow){ cv.__ow = 1; cv.addEventListener("pointerdown", function(e){ const x = owX(), r = cv.getBoundingClientRect(), res = x.res; if (!res) return; const px = (e.clientX - r.left) / r.width - 0.5, pz = (e.clientY - r.top) / r.height - 0.5; x.cur = [Math.round(px * res.S * 10) / 10, Math.round(pz * res.S * 10) / 10]; owInfo(); owDraw(true); const bs = root.querySelectorAll('[data-a="owplace"]'); bs.forEach(function(b){ b.disabled = false; }); }); }
@@ -10230,25 +10465,33 @@ window.G3D_SRC(window.STUDIO);
   function owInfo(){ const el = root && root.querySelector("#ow-info"), x = owX(); if (!el || !x.cur || !x.res) return; const Q = x.res.Q, y = G.WG.height(x.cur[0], x.cur[1], Q), b = G.WG.biome(x.cur[0], x.cur[1], y, 0.3, Q); el.innerHTML = "📍 Point (" + Math.round(x.cur[0]) + " ; " + Math.round(x.cur[1]) + ") · altitude <b>" + Math.round(y) + " m</b> · " + (y < 0.1 ? "eau" : G.WG.biomeName(Q, b)); }
   function owGalDraw(){ const x = owX(); if (!x.gal) return; x.gal.forEach(function(sd, i){ const cv = root && root.querySelector("#ow-g" + i); if (cv) try { W.owPreview(cv, Object.assign({}, owS(), { seed:sd, custom:[] }), "biome", null); } catch(e){ console.error(e); } }); }
   function owSeed(sd){ const x = owX(), o = owS(); o.seed = sd; x.hist = x.hist.slice(0, x.hi + 1); if (x.hist[x.hist.length - 1] !== sd) x.hist.push(sd); x.hi = x.hist.length - 1; }
-  function owEdFor(o){ const w = S.world; if (!w || !w.ed) return null; const a = Object.assign({}, W.OWDEF, w.o || {}); if (a.size !== o.size) return null; return OW_BASE.every(function(k){ return a[k] === o[k]; }) ? w.ed : null; }
+  function owEdFor(o){ const w = WV(); if (!w || !w.ed) return null; const a = Object.assign({}, W.OWDEF, w.o || {}); if (a.size !== o.size) return null; return OW_BASE.every(function(k){ return a[k] === o[k]; }) ? w.ed : null; }
   const OW_BASE = ["seed", "shape", "sea", "relief", "height", "detail", "rivers"];
-  function owGen(cb){ const o = Object.assign({}, JSON.parse(JSON.stringify(owS())), { ents:MODE === "game" }), w = S.world;
-    function go(keep){ if (keep && w && w.ed) o.ed = w.ed; snap(); ST.toast("Génération du monde…");
-      setTimeout(function(){ try { W.openWorld(S, o); UI.sel = null; UI.multi = null; changed(); refreshPanel(); ST.toast("🌍 Monde généré ✓ (graine " + o.seed + ")"); if (typeof cb === "function") cb(); } catch(e){ console.error(e); ST.toast("Oups : " + (e.message || e)); } }, 30); }
-    if (!w || !w.ed){ go(false); return; }
+  const AMNAMES = ["Île du Corail", "Terre d'Écume", "Île Brumeuse", "Mont Perdu", "Archipel des Vents", "Île d'Émeraude", "Côte des Brigands", "Terres Brisées", "Île de l'Aube", "Roche Haute", "Baie Dorée", "Île aux Ombres"];
+  function amName(){ const w = WO(), used = (w.isl || []).map(function(r){ return r.name; }); for (let i = 0; i < AMNAMES.length; i++) if (used.indexOf(AMNAMES[i]) < 0) return AMNAMES[(i + (owS().seed || 0)) % AMNAMES.length] && used.indexOf(AMNAMES[(i + (owS().seed || 0)) % AMNAMES.length]) < 0 ? AMNAMES[(i + (owS().seed || 0)) % AMNAMES.length] : AMNAMES[i]; return "Île " + (used.length + 1); }
+  function amFocus(r){ const c = W.arCenter(r); S.cam = { yaw:S.cam.yaw || 0.7, pitch:0.55, d:Math.max(150, r.n * 64 * 0.9), t:[c[0], 0, c[1]], fov:50 }; dirty(); }
+  function owGen(cb){ const o = Object.assign({}, JSON.parse(JSON.stringify(owS())), { ents:MODE === "game" }), w = WV(), A = isArch();
+    function done(msg){ UI.sel = null; UI.multi = null; changed(); refreshPanel(); ST.toast(msg); if (typeof cb === "function") cb(); }
+    function go(keep){ if (keep && w && w.ed) o.ed = w.ed; if (keep && w && w.xd) o.xd = w.xd; snap(); ST.toast("Génération…");
+      setTimeout(function(){ try {
+        if (A){ const r = archCur(), ents = MODE === "game"; delete o.ents;
+          if (r){ if (!W.arRegen(S, r, o, o.ed, o.xd, { ents:ents })){ ST.toast("Pas la place pour cette taille d'île : agrandis l'océan ou déplace les autres îles."); return; } W.arEnsureStart(S, { ents:ents }); amLoadDraft(r); done("🏝 « " + r.name + " » mise à jour ✓"); }
+          else { const rec = W.arAdd(S, o, { ents:ents, name:amName() }); if (!rec){ ST.toast("Plus de place dans l'océan : agrandis-le ou retire une île."); return; } W.arEnsureStart(S, { ents:ents }); const a = amS(); a.sel = rec.id; a.mode = "edit"; amLoadDraft(rec); amFit(); amFocus(rec); done("🏝 « " + rec.name + " » posée ✓ Glisse-la sur la carte pour la déplacer"); } return; }
+        W.openWorld(S, o); done("🌍 Monde généré ✓ (graine " + o.seed + ")"); } catch(e){ console.error(e); ST.toast("Oups : " + (e.message || e)); } }, 30); }
+    const hasX = w && w.xd && decoStats(w.xd) && (decoStats(w.xd).taken || decoStats(w.xd).zones); if (!w || (!w.ed && !hasX)){ go(false); return; }
     const a = Object.assign({}, W.OWDEF, w.o || {});
     if (a.size !== o.size){ ST.toast("La taille a changé : tes retouches ont été retirées.", 3200); go(false); return; }
     if (OW_BASE.every(function(k){ return a[k] === o[k]; })){ go(true); return; }
     ST.sheet('<h3>Garder tes retouches ?</h3><p style="opacity:.85;font-weight:600;line-height:1.5">Le terrain de base va changer (graine, forme, mer ou relief). Tes retouches sont des décalages par rapport à l\'ancien terrain : sur un autre terrain, elles peuvent donner un résultat étrange.</p><button type="button" class="st-b pri" data-k="keep">Garder mes retouches</button><button type="button" class="st-b" data-k="drop">Repartir à zéro</button><button type="button" class="st-b" data-k="close">Annuler</button>', function(k){ if (k === "keep") go(true); else if (k === "drop") go(false); }); }
-  function owCam(k){ const w = S.world; if (!w) return; const Sz = w.n * w.t; if (k === "over") S.cam = { yaw:0.7, pitch:0.55, d:Sz * 0.75, t:[0, 0, 0], fov:50 }; else { const p = (w.pois || [])[+k]; if (!p) return; S.cam = { yaw:S.cam.yaw || 0.7, pitch:0.5, d:55, t:[p.x, p.y, p.z], fov:50 }; } dirty(); }
+  function owCam(k){ const w = WO(); if (!w) return; const Sz = w.n * w.t; if (k === "over") S.cam = { yaw:0.7, pitch:0.55, d:Math.min(Sz * (w.arch ? 0.4 : 0.75), 30000), t:[0, 0, 0], fov:50 }; else { const p = (w.pois || [])[+k]; if (!p) return; S.cam = { yaw:S.cam.yaw || 0.7, pitch:0.5, d:55, t:[p.x, p.y, p.z], fov:50 }; } dirty(); }
   function owPlace(type){ const x = owX(), o = owS(); if (!x.cur) return; const t = +type; if (t === 3 || t === 4) o.custom = o.custom.filter(function(c){ return c.type !== t; }); const nm = { 1:"Village", 2:"Camp", 3:"Camp de départ", 4:"Repaire du gardien", 5:"Plateau" }[t], n = o.custom.filter(function(c){ return c.type === t; }).length; o.custom.push({ type:t, x:x.cur[0], z:x.cur[1], name:nm + (t === 1 || t === 2 || t === 5 ? " " + (n + 1) : "") }); x.cur = null; refreshPanel(); ST.toast("Lieu posé. Appuie sur « Appliquer » pour l'inscrire dans ta scène."); }
-  function owScatter(){ const x = owX(), w = S.world; if (!x.mdl || !w){ return; } const id = x.mdl; ST.toast("Semis en cours…");
+  function owScatter(){ const x = owX(), w = WV(), AR = isArch(), isr = AR ? archCur() : null, off = isr ? W.arCenter(isr) : [0, 0]; if (!x.mdl || !w){ return; } const id = x.mdl; ST.toast("Semis en cours…");
     ST.idb.get("model:" + id).then(function(md){ if (!md || !md.bake || !md.bake.length){ ST.toast("Modèle introuvable."); return; }
       return Promise.all(md.bake.map(function(b){ return G.CUSTOM[b.mesh] ? null : ST.idb.get("d3:mesh:" + b.mesh).then(function(m){ if (m) G.CUSTOM[b.mesh] = m; }); })).then(function(){
         const Q = G.WG.parse(w.key), Sz = Q.n * Q.t, rnd = G.rng(Math.floor(Math.random() * 1e6) + 1); snap(); let n = 0;
         for (let t = 0; t < 600 && n < x.mcount; t++){ const px = (rnd() - 0.5) * Sz * 0.92, pz = (rnd() - 0.5) * Sz * 0.92, y = G.WG.height(px, pz, Q); if (y < 0.9) continue; const sl = Math.max(Math.abs(G.WG.height(px + 3, pz, Q) - y), Math.abs(G.WG.height(px, pz + 3, Q) - y)) / 3; if (sl > 0.6) continue; const b = G.WG.biome(px, pz, y, sl, Q); if (x.mbio.indexOf(b) < 0) continue;
           if ((w.pois || []).some(function(p){ return Math.hypot(p.x - px, p.z - pz) < p.r * 1.1; })) continue;
-          const k = x.mscale * (0.8 + rnd() * 0.5), grp = { id:ST.uid(), name:md.name, pos:[px, y, pz], rot:[0, Math.floor(rnd() * 360), 0], scl:[k, k, k], vis:true, model:md.id, mv:md.ver, owScat:true }; S.groups.push(grp); modelParts(md, grp.id).forEach(function(o2){ S.objs.push(o2); }); n++; }
+          const k = x.mscale * (0.8 + rnd() * 0.5), grp = { id:ST.uid(), name:md.name, pos:[px + off[0], y, pz + off[1]], rot:[0, Math.floor(rnd() * 360), 0], scl:[k, k, k], vis:true, model:md.id, mv:md.ver, owScat:true, isl:isr ? isr.id : undefined }; S.groups.push(grp); modelParts(md, grp.id).forEach(function(o2){ S.objs.push(o2); }); n++; }
         changed(); ST.toast(n ? "🌱 " + n + " « " + md.name + " » semés ✓" : "Aucun endroit libre dans les biomes choisis : choisis-en d'autres."); }); }); }
   /* ---------- Atelier de sculpture : pinceau de relief + peinture de biomes (monde ouvert) ---------- */
   const SC_CSS = `
@@ -10284,8 +10527,8 @@ window.G3D_SRC(window.STUDIO);
 .sc-ed input[type=color]{width:100%;height:38px;border:0;border-radius:10px;background:none;padding:0}
 .sc-hint{font-size:11.5px;opacity:.7;line-height:1.45;margin:2px 0 4px}
 `;
-  const SC_TOOLS = [["raise", "⛰", "Monter"], ["lower", "⛏", "Creuser"], ["flat", "▬", "Aplatir"], ["level", "📏", "Niveler"], ["smooth", "≈", "Lisser"], ["rough", "🪨", "Rugueux"], ["paint", "🎨", "Peindre"], ["erase", "🧽", "Effacer"], ["hand", "✋", "Vue"]];
-  const SC_HELP = { raise:"Maintiens le doigt pour faire monter le terrain : colline, montagne, île.", lower:"Maintiens pour creuser : vallée, fossé, lac (sous le niveau de la mer, l'eau apparaît).", flat:"Aplatit au niveau du point où tu poses le doigt : parfait pour un plateau ou une plaine.", level:"Aplatit à la hauteur choisie ci-dessous (0 m = niveau de la mer).", smooth:"Adoucit les angles et les marches du terrain.", rough:"Ajoute des aspérités : falaises, rochers, montagnes escarpées.", paint:"Peins le biome choisi où tu veux. Les biomes peints ne changent plus quand le relief change.", erase:"Efface ta peinture : le biome automatique (selon l'altitude et le climat) revient.", hand:"Glisse pour déplacer la carte, pince pour zoomer. (Avec 2 doigts, tu peux le faire avec n'importe quel outil.)" };
+  const SC_TOOLS = [["raise", "⛰", "Monter"], ["lower", "⛏", "Creuser"], ["flat", "▬", "Aplatir"], ["level", "📏", "Niveler"], ["smooth", "≈", "Lisser"], ["rough", "🪨", "Rugueux"], ["paint", "🎨", "Peindre"], ["erase", "🧽", "Effacer"], ["dclear", "🌲", "Sans décor"], ["drest", "🌱", "Rendre décor"], ["hand", "✋", "Vue"]];
+  const SC_HELP = { raise:"Maintiens le doigt pour faire monter le terrain : colline, montagne, île.", lower:"Maintiens pour creuser : vallée, fossé, lac (sous le niveau de la mer, l'eau apparaît).", flat:"Aplatit au niveau du point où tu poses le doigt : parfait pour un plateau ou une plaine.", level:"Aplatit à la hauteur choisie ci-dessous (0 m = niveau de la mer).", smooth:"Adoucit les angles et les marches du terrain.", rough:"Ajoute des aspérités : falaises, rochers, montagnes escarpées.", paint:"Peins le biome choisi où tu veux. Les biomes peints ne changent plus quand le relief change.", erase:"Efface ta peinture : le biome automatique (selon l'altitude et le climat) revient.", dclear:"Passe le doigt pour supprimer le décor généré (arbres, rochers, buissons, herbe, maisons selon ce que tu coches). Les zones vidées sont tracées en rouge sur la carte.", drest:"Touche une zone rouge pour remettre son décor généré.", hand:"Glisse pour déplacer la carte, pince pour zoomer. (Avec 2 doigts, tu peux le faire avec n'importe quel outil.)" };
   const SC_TK = [[0, "🌲 Conifères"], [1, "🌳 Feuillus"], [5, "🌲🌳 Mixte"], [2, "🌴 Palmiers"], [3, "🌵 Cactus"], [4, "🪵 Arbres morts"]];
   const SC_PRESETS = [
     { n:"Marais", c:"#55693a", tk:1, td:0.35, rk:0.05, bu:0.5, gr:0.8 }, { n:"Forêt enchantée", c:"#34937e", tk:5, td:0.9, rk:0.1, bu:0.4, gr:0.7 }, { n:"Désert rouge", c:"#c1673c", tk:3, td:0.12, rk:0.35, bu:0.05, gr:0 },
@@ -10318,7 +10561,7 @@ window.G3D_SRC(window.STUDIO);
   /* Position / taille de la carte dans la vue */
   function scLayout(){ const v = SC.view, r = v.getBoundingClientRect(); SC.vw = r.width; SC.vh = r.height; SC.L0 = Math.max(60, Math.min(r.width, r.height) - 8);
     if (!SC.V){ SC.V = { k:1, x:(r.width - SC.L0) / 2, y:(r.height - SC.L0) / 2 }; } scApplyV(); }
-  function scApplyV(){ const V = SC.V, L = SC.L0 * V.k; V.k = Math.max(0.8, Math.min(8, V.k)); const L2 = SC.L0 * V.k; V.x = Math.min(SC.vw - 40, Math.max(40 - L2, V.x)); V.y = Math.min(SC.vh - 40, Math.max(40 - L2, V.y));
+  function scApplyV(){ const V = SC.V, L = SC.L0 * V.k; V.k = Math.max(0.5, Math.min(24, V.k)); const L2 = SC.L0 * V.k; V.x = Math.min(SC.vw - 40, Math.max(40 - L2, V.x)); V.y = Math.min(SC.vh - 40, Math.max(40 - L2, V.y));
     const c = SC.cv; c.style.left = V.x + "px"; c.style.top = V.y + "px"; c.style.width = L2 + "px"; c.style.height = L2 + "px"; SC.ov.width = Math.round(SC.vw); SC.ov.height = Math.round(SC.vh); SC.ov.style.left = SC.ov.style.top = "0"; SC.ov.style.width = SC.vw + "px"; SC.ov.style.height = SC.vh + "px"; scOv(); }
   function scW2V(wx, wz){ const L = SC.L0 * SC.V.k; return [SC.V.x + (wx / SC.S + 0.5) * L, SC.V.y + (wz / SC.S + 0.5) * L]; }
   function scEvW(e){ const r = SC.view.getBoundingClientRect(), L = SC.L0 * SC.V.k; return [((e.clientX - r.left - SC.V.x) / L - 0.5) * SC.S, ((e.clientY - r.top - SC.V.y) / L - 0.5) * SC.S]; }
@@ -10327,6 +10570,7 @@ window.G3D_SRC(window.STUDIO);
     const g = SC.ov.getContext("2d"); g.clearRect(0, 0, SC.ov.width, SC.ov.height); if (SC.mode === "3d") return; const L = SC.L0 * SC.V.k, mpp = SC.S / L;
     (SC.pois || []).forEach(function(p){ const q = scW2V(p.x, p.z), rr = p.type === 3 ? 6 : 5; g.fillStyle = ["", "#fde047", "#ef4444", "#22d3ee", "#a855f7", "#4ade80"][p.type] || "#fff"; g.strokeStyle = "#000"; g.lineWidth = 2; g.beginPath(); if (p.type === 5) g.rect(q[0] - rr, q[1] - rr, rr * 2, rr * 2); else g.arc(q[0], q[1], rr, 0, 6.283); g.fill(); g.stroke();
       g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1; g.setLineDash([4, 4]); g.beginPath(); g.arc(q[0], q[1], p.r * 1.7 / mpp, 0, 6.283); g.stroke(); g.setLineDash([]); });
+    const ZZ = SC.xz || []; if (ZZ.length){ g.fillStyle = "rgba(239,68,68,.22)"; g.strokeStyle = "rgba(239,68,68,.7)"; g.lineWidth = 1; for (let i = 0; i < ZZ.length && i < 900; i++){ const q = ZZ[i], c2 = scW2V(q[0], q[1]), rr = q[2] / mpp; if (c2[0] + rr < 0 || c2[1] + rr < 0 || c2[0] - rr > SC.ov.width || c2[1] - rr > SC.ov.height) continue; g.beginPath(); g.arc(c2[0], c2[1], rr, 0, 6.283); g.fill(); } }
     const sc = 64 / mpp; g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 2; g.beginPath(); g.moveTo(10, SC.ov.height - 12); g.lineTo(10 + sc, SC.ov.height - 12); g.stroke(); g.fillStyle = "#fff"; g.font = "bold 10px sans-serif"; g.textAlign = "left"; g.fillText("64 m", 12, SC.ov.height - 16);
     if (SC.cur && SC.tool !== "hand"){ const q = scW2V(SC.cur[0], SC.cur[1]), R = SC.rad / mpp; g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], R, 0, 6.283); g.stroke(); g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 1; g.beginPath(); g.arc(q[0], q[1], R + 1.5, 0, 6.283); g.stroke(); if (SC.hard < 0.98){ g.strokeStyle = "rgba(255,255,255,.55)"; g.setLineDash([3, 3]); g.beginPath(); g.arc(q[0], q[1], R * SC.hard, 0, 6.283); g.stroke(); g.setLineDash([]); } }
   }
@@ -10352,8 +10596,9 @@ window.G3D_SRC(window.STUDIO);
     if (ed) return scEditorHTML();
     const sl = function(l, f, mn, mx, st, v, out){ return '<label class="sc-r"><span>' + l + '</span><input type="range" data-scr="' + f + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '"><output>' + out + "</output></label>"; };
     h += '<div class="sc-hint">' + SC_HELP[t] + "</div>";
-    if (t !== "hand"){ h += sl("Taille", "rad", 4, 90, 1, SC.rad, Math.round(SC.rad) + " m");
-      if (!paint && t !== "erase") h += sl("Force", "str", 0.05, 1, 0.05, SC.str, Math.round(SC.str * 100) + " %");
+    if (t === "dclear" || t === "drest"){ h += '<div>' + [[1, "🌲 Arbres"], [2, "🪨 Rochers"], [4, "🌿 Buissons"], [8, "🌾 Herbe"], [16, "🏠 Maisons"]].map(function(q){ return '<button type="button" class="sc-chip' + (SC.dmask & q[0] ? " on" : "") + '" data-sc="dm:' + q[0] + '">' + q[1] + "</button>"; }).join("") + "</div>"; }
+    if (t !== "hand"){ h += sl("Taille", "rad", 4, Math.round(Math.max(90, SC.S / 8)), 1, SC.rad, Math.round(SC.rad) + " m");
+      if (!paint && t !== "erase" && t !== "dclear" && t !== "drest") h += sl("Force", "str", 0.05, 1, 0.05, SC.str, Math.round(SC.str * 100) + " %");
       h += sl("Bords doux", "hard", 0, 0.95, 0.05, 1 - SC.hard, Math.round((1 - SC.hard) * 100) + " %");
       if (t === "level") h += sl("Hauteur", "lvl", -6, Math.round(SC.P0.h * 1.2), 0.5, SC.lvl, SC.lvl + " m") + '<div><button type="button" class="sc-chip" data-sc="lvl:0">🌊 Mer (0 m)</button><button type="button" class="sc-chip" data-sc="lvl:1.5">🏖 Plage (1,5 m)</button><button type="button" class="sc-chip" data-sc="lvl:8">🌾 Plaine (8 m)</button></div>'; }
     if (paint){ h += '<div class="sc-bios">'; for (let id = 0; id < 7; id++) h += scBioChip(id); SC.cb.forEach(function(c, i){ if (c) h += scBioChip(7 + i); }); if (SC.cb.filter(Boolean).length < G.WG.MAXCB) h += '<span class="sc-bio"><button type="button" data-sc="bnew">＋ Mon biome</button></span>'; h += "</div>"; }
@@ -10379,15 +10624,19 @@ window.G3D_SRC(window.STUDIO);
   function scTools(){ /* ré-affiche seulement la barre d'outils et les options (sans toucher la carte) */
     const o = SC.el.querySelector("#sc-opts"), tb = SC.el.querySelector(".sc-tools"); if (o) o.innerHTML = scOptsHTML(); if (tb){ tb.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-sc") === "tool:" + SC.tool); }); } scBtn(); }
   /* Retouches : annuler / rétablir */
-  function scSnap(){ SC.hist.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb) }); if (SC.hist.length > 18) SC.hist.shift(); SC.fut = []; }
-  function scRestore(h){ SC.dh.set(h.dh); SC.bm.set(h.bm); SC.cb = JSON.parse(h.cb); scFull(); scTools(); }
-  function scUndo(){ if (!SC.hist.length) return; SC.fut.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb) }); scRestore(SC.hist.pop()); SC.changed = true; }
-  function scRedo(){ if (!SC.fut.length) return; SC.hist.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb) }); scRestore(SC.fut.pop()); SC.changed = true; }
+  function scSnap(){ SC.hist.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb), xz:JSON.stringify(SC.xz) }); if (SC.hist.length > 18) SC.hist.shift(); SC.fut = []; }
+  function scRestore(h){ SC.dh.set(h.dh); SC.bm.set(h.bm); SC.cb = JSON.parse(h.cb); SC.xz = JSON.parse(h.xz || "[]"); scFull(); scTools(); }
+  function scUndo(){ if (!SC.hist.length) return; SC.fut.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb), xz:JSON.stringify(SC.xz) }); scRestore(SC.hist.pop()); SC.changed = true; }
+  function scRedo(){ if (!SC.fut.length) return; SC.hist.push({ dh:SC.dh.slice(), bm:SC.bm.slice(), cb:JSON.stringify(SC.cb), xz:JSON.stringify(SC.xz) }); scRestore(SC.fut.pop()); SC.changed = true; }
   /* Pinceau */
   function scFall(t){ const hd = SC.hard; if (t >= 1) return 0; if (t <= hd) return 1; return 0.5 + 0.5 * Math.cos(Math.PI * (t - hd) / (1 - hd)); }
   function scHash(i, j){ let h = (Math.imul(i + 7, 73856093) ^ Math.imul(j + 13, 19349663)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return (h % 10007) / 10007; }
   function scDab(wx, wz, dt){
     const R = SC.rad, r = SC.r, S0 = SC.S, nv = SC.nv, nc = SC.nc, t = SC.tool, dh = SC.dh, base = SC.base, Hmax = SC.P0.h * 1.8, D = SC.dirty;
+    if (t === "dclear" || t === "drest"){ const Z = SC.xz, m = SC.dmask;
+      if (t === "dclear"){ for (let i = 0; i < Z.length; i++){ const q = Z[i]; if ((q[3] & m) === m && Math.hypot(q[0] - wx, q[1] - wz) + R <= q[2] + R * 0.3) return; } Z.push([Math.round(wx * 10) / 10, Math.round(wz * 10) / 10, Math.round(R * 10) / 10, m]); SC.changed = true; }
+      else { for (let i = Z.length - 1; i >= 0; i--){ const q = Z[i]; if ((q[3] & m) && (Math.hypot(q[0] - wx, q[1] - wz) < q[2] || Math.hypot(q[0] - wx, q[1] - wz) < R)){ q[3] &= ~m; if (!q[3]) Z.splice(i, 1); SC.changed = true; } } }
+      return; }
     if (t === "paint" || t === "erase"){ const i0 = Math.max(0, Math.floor((wx - R + S0 / 2) / r)), i1 = Math.min(nc - 1, Math.floor((wx + R + S0 / 2) / r)), j0 = Math.max(0, Math.floor((wz - R + S0 / 2) / r)), j1 = Math.min(nc - 1, Math.floor((wz + R + S0 / 2) / r));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++){ const d = Math.hypot(-S0 / 2 + (i + 0.5) * r - wx, -S0 / 2 + (j + 0.5) * r - wz) / R; if (d >= 1) continue; const w = scFall(d); if (scHash(i, j) < Math.min(1, w * 1.3)) SC.bm[j * nc + i] = t === "paint" ? SC.bio + 1 : 0; }
       scDirty(i0, j0, i1 + 1, j1 + 1); return; }
@@ -10419,7 +10668,7 @@ window.G3D_SRC(window.STUDIO);
   function scPM(e){
     const p = SC.ptrs[e.pointerId]; if (SC.mode !== "3d" && !p){ if (e.pointerType === "mouse" && SC.tool !== "hand"){ SC.cur = scEvW(e); scOv(); } return; } if (!p) return; p.x = e.clientX; p.y = e.clientY;
     if (SC.mode === "3d"){ if (SC.rot){ SC.yaw = SC.rot.yaw + (e.clientX - SC.rot.x) * 0.009; sc3d(); } return; }
-    if (SC.pinch && Object.keys(SC.ptrs).length >= 2){ const q = Object.keys(SC.ptrs).map(function(k){ return SC.ptrs[k]; }), d = Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y) || 1, mx = (q[0].x + q[1].x) / 2, my = (q[0].y + q[1].y) / 2, r = SC.view.getBoundingClientRect(), P = SC.pinch, k = Math.max(0.8, Math.min(8, P.k * d / P.d)), f = k / P.k;
+    if (SC.pinch && Object.keys(SC.ptrs).length >= 2){ const q = Object.keys(SC.ptrs).map(function(k){ return SC.ptrs[k]; }), d = Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y) || 1, mx = (q[0].x + q[1].x) / 2, my = (q[0].y + q[1].y) / 2, r = SC.view.getBoundingClientRect(), P = SC.pinch, k = Math.max(0.5, Math.min(24, P.k * d / P.d)), f = k / P.k;
       SC.V.k = k; SC.V.x = (mx - r.left) - ((P.mx - r.left) - P.vx) * f; SC.V.y = (my - r.top) - ((P.my - r.top) - P.vy) * f; scApplyV(); return; }
     if (SC.pan){ SC.V.x = SC.pan.vx + e.clientX - SC.pan.x; SC.V.y = SC.pan.vy + e.clientY - SC.pan.y; scApplyV(); return; }
     if (SC.stroke){ const w = scEvW(e); SC.cur = w; SC.stroke.cur = w; }
@@ -10428,7 +10677,7 @@ window.G3D_SRC(window.STUDIO);
   function scPU(e){ delete SC.ptrs[e.pointerId]; const n = Object.keys(SC.ptrs).length; if (n < 2) SC.pinch = null; if (!n){ SC.pan = null; SC.rot = null; scEnd(); if (e.pointerType !== "mouse"){ SC.cur = null; scOv(); } } }
   function scBind(){
     const v = SC.view; v.addEventListener("pointerdown", scPD); v.addEventListener("pointermove", scPM); v.addEventListener("pointerup", scPU); v.addEventListener("pointercancel", scPU);
-    v.addEventListener("wheel", function(e){ e.preventDefault(); if (SC.mode === "3d") return; const r = v.getBoundingClientRect(), k0 = SC.V.k, k = Math.max(0.8, Math.min(8, k0 * (e.deltaY < 0 ? 1.15 : 1 / 1.15))), f = k / k0, mx = e.clientX - r.left, my = e.clientY - r.top; SC.V.k = k; SC.V.x = mx - (mx - SC.V.x) * f; SC.V.y = my - (my - SC.V.y) * f; scApplyV(); }, { passive:false });
+    v.addEventListener("wheel", function(e){ e.preventDefault(); if (SC.mode === "3d") return; const r = v.getBoundingClientRect(), k0 = SC.V.k, k = Math.max(0.5, Math.min(24, k0 * (e.deltaY < 0 ? 1.15 : 1 / 1.15))), f = k / k0, mx = e.clientX - r.left, my = e.clientY - r.top; SC.V.k = k; SC.V.x = mx - (mx - SC.V.x) * f; SC.V.y = my - (my - SC.V.y) * f; scApplyV(); }, { passive:false });
   }
   /* Panneau du bas */
   function scClick(e){
@@ -10438,6 +10687,7 @@ window.G3D_SRC(window.STUDIO);
     else if (k === "mode"){ SC.mode = SC.mode === "3d" ? "map" : "3d"; SC.c3.style.display = SC.mode === "3d" ? "block" : "none"; SC.el.querySelector("h2").textContent = "🖌 Sculpter · " + (SC.mode === "3d" ? "vue 3D" : "carte"); b.classList.toggle("on", SC.mode === "3d"); if (SC.mode === "3d") sc3d(); scOv(); }
     else if (k === "done") scDone(); else if (k === "cancel") scCancel();
     else if (k === "lvl"){ SC.lvl = +v; scTools(); }
+    else if (k === "dm"){ SC.dmask ^= +v; if (!SC.dmask) SC.dmask = +v; scTools(); }
     else if (k === "bio"){ SC.bio = +v; if (SC.tool !== "paint") SC.tool = "paint"; scTools(); }
     else if (k === "bnew"){ const slot = SC.cb.findIndex(function(c){ return !c; }), p = SC_PRESETS[Math.floor(Math.random() * SC_PRESETS.length)]; SC.edit = Object.assign({ isNew:true, slot:slot < 0 ? SC.cb.length : slot }, p); scTools(); }
     else if (k === "bedit"){ const c = SC.cb[+v - 7]; if (c){ SC.edit = Object.assign({ isNew:false, slot:+v - 7 }, c); scTools(); } }
@@ -10456,23 +10706,73 @@ window.G3D_SRC(window.STUDIO);
   function scCancel(){ if (SC.changed){ ST.confirm("Quitter sans appliquer tes retouches ?", "Quitter", function(){ scClose(); }); } else scClose(); }
   function scDone(){
     if (!SC.changed){ scClose(); return; } const WG = G.WG, empty = !SC.dh.some(function(v){ return Math.abs(v) > 0.04; }) && !SC.bm.some(function(v){ return v; }) && !SC.cb.some(Boolean);
-    const ed = empty ? null : WG.edPack({ id:ST.uid(), n:SC.n, dh:SC.dh, bm:SC.bm, cb:SC.cb }); scClose(); owApplyEd(ed); }
-  function owApplyEd(ed){
-    const w = S.world; if (!w) return; const o = Object.assign(JSON.parse(JSON.stringify(w.o || {})), { ents:MODE === "game" }); if (ed) o.ed = ed; const cam = S.cam ? JSON.parse(JSON.stringify(S.cam)) : null; snap(); ST.toast("Application de ton relief…");
+    const ed = empty ? null : WG.edPack({ id:ST.uid(), n:SC.n, dh:SC.dh, bm:SC.bm, cb:SC.cb }), w0 = WV() && WV().xd, xd = { id:w0 ? w0.id : ST.uid(), n:SC.n, ex:w0 ? JSON.parse(JSON.stringify(w0.ex || {})) : {}, z:SC.xz.map(function(q){ return q.slice(0, 4); }) }; scClose(); owApplyEd(ed, xd); }
+  function owApplyEd(ed, xd){
+    if (isArch()){ const r = archCur(); if (!r) return; const o = JSON.parse(JSON.stringify(r.o)), x2 = xd === undefined ? r.xd : xd; snap(); ST.toast("Application de ton relief…");
+      setTimeout(function(){ try { W.arRegen(S, r, o, ed || undefined, x2 ? JSON.parse(JSON.stringify(x2)) : undefined, { keepEnts:true }); (S.groups || []).forEach(function(g){ if (g.owScat) g.pos[1] = W.heightAt(S, g.pos[0], g.pos[2]); }); amLoadDraft(r); UI.sel = null; UI.multi = null; changed(); refreshPanel(); ST.toast("🖌 Relief appliqué ✓"); } catch(err){ console.error(err); ST.toast("Oups : " + (err.message || err)); } }, 40); return; }
+    const w = S.world; if (!w) return; const o = Object.assign(JSON.parse(JSON.stringify(w.o || {})), { ents:MODE === "game" }); if (ed) o.ed = ed; const x2 = xd === undefined ? w.xd : xd; if (x2) o.xd = JSON.parse(JSON.stringify(x2)); const cam = S.cam ? JSON.parse(JSON.stringify(S.cam)) : null; snap(); ST.toast("Application de ton relief…");
     setTimeout(function(){ try { W.openWorld(S, o); if (cam) S.cam = cam; (S.groups || []).forEach(function(g){ if (g.owScat) g.pos[1] = W.heightAt(S, g.pos[0], g.pos[2]); }); UI.sel = null; UI.multi = null; changed(); refreshPanel(); ST.toast("🖌 Relief appliqué ✓"); } catch(err){ console.error(err); ST.toast("Oups : " + (err.message || err)); } }, 40); }
   function owEdStats(ed){ if (!ed) return null; const E = G.WG.edReg(ed); if (!E) return null; let a = 0, b = 0; for (let i = 0; i < E.dh.length; i++) if (Math.abs(E.dh[i]) > 0.04) a++; for (let i = 0; i < E.bm.length; i++) if (E.bm[i]) b++; return { sculpt:a, paint:b, cb:E.cb.filter(Boolean).length }; }
   function scOpen(){
-    const w = S.world; if (!w){ owGen(function(){ scOpen(); }); return; } if (SC && !document.body.contains(SC.el)){ try { cancelAnimationFrame(SC.raf); window.removeEventListener("resize", SC.onres); } catch(e){} SC = null; } if (SC) return; if (!document.getElementById("sc-css")){ const st = document.createElement("style"); st.id = "sc-css"; st.textContent = SC_CSS; document.head.appendChild(st); }
+    const w = WV(); if (!w){ if (isArch()){ ST.toast("Choisis ou pose d'abord une île."); return; } owGen(function(){ scOpen(); }); return; } if (SC && !document.body.contains(SC.el)){ try { cancelAnimationFrame(SC.raf); window.removeEventListener("resize", SC.onres); } catch(e){} SC = null; } if (SC) return; if (!document.getElementById("sc-css")){ const st = document.createElement("style"); st.id = "sc-css"; st.textContent = SC_CSS; document.head.appendChild(st); }
     const WG = G.WG; WG.reg(w); const P0 = WG.parse(w.key.split(":").slice(0, 3).join(":")), n = P0.n, nc = n * 16, nv = nc + 1, r = P0.t / 16, Sz = n * P0.t;
     ST.toast("Préparation du terrain…", 1500);
     setTimeout(function(){
       const base = new Float32Array(nv * nv); for (let j = 0; j < nv; j++) for (let i = 0; i < nv; i++) base[j * nv + i] = WG.height(-Sz / 2 + i * r, -Sz / 2 + j * r, P0);
       const E0 = w.ed ? WG.edReg(w.ed) : null, ok = E0 && E0.n === n, el = document.createElement("div"); el.className = "sc-root";
       SC = { el:el, P0:P0, n:n, nc:nc, nv:nv, r:r, S:Sz, base:base, dh:ok ? new Float32Array(E0.dh) : new Float32Array(nv * nv), bm:ok ? new Uint8Array(E0.bm) : new Uint8Array(nc * nc), cb:ok ? JSON.parse(JSON.stringify(E0.cb)) : [], abio:new Uint8Array(nc * nc), ps:nc <= 112 ? 2 : 1,
-        tool:"raise", rad:Math.max(10, Math.min(40, Sz / 14)), str:0.5, hard:0.5, lvl:6, bio:1, mode:"map", yaw:0.7, hist:[], fut:[], ptrs:{}, changed:false, edit:null, pois:(w.pois || []).map(function(p){ return { type:p.type, x:p.x, z:p.z, r:p.r }; }), cur:null, dirty:null };
+        xz:(w.xd && w.xd.z ? w.xd.z : []).map(function(q){ return q.slice(0, 4); }), dmask:15, tool:"raise", rad:Math.max(10, Math.min(40, Sz / 14)), str:0.5, hard:0.5, lvl:6, bio:1, mode:"map", yaw:0.7, hist:[], fut:[], ptrs:{}, changed:false, edit:null, pois:(w.pois || []).map(function(p){ return { type:p.type, x:p.x, z:p.z, r:p.r }; }), cur:null, dirty:null };
       root.appendChild(el); el.addEventListener("click", scClick); el.addEventListener("input", scInput); el.addEventListener("change", scInput);
       scAutoAll(0, 0, nc, nc); scBuild(); SC.onres = function(){ if (SC && SC.view){ SC.V = null; scLayout(); if (SC.mode === "3d") sc3d(); } }; window.addEventListener("resize", SC.onres);
     }, 30); }
+  /* ---------- Décor généré : toucher un arbre / rocher / buisson pour le prendre en main ---------- */
+  function decoGeom(src, q){ const s = q[3]; if (src === "tree"){ const ty = q[5]; return { r:(ty === 3 ? 0.65 : ty === 4 ? 0.6 : 1.5) * s, h:(ty === 3 ? 3.4 : ty === 2 ? 6.5 : 5.8) * s }; } if (src === "rock") return { r:Math.max(0.5, s * 0.95), h:Math.max(1, s * 1.3) }; return { r:0.8 * s, h:1.0 * s }; }
+  function decoPrefab(src, q){ return src === "rock" ? "rock" : src === "bush" ? "bush" : (["pine", "tree", "palm", "cactus", "deadtree"][q[5]] || "tree"); }
+  function decoPick(x, y){
+    const w = WO(); if (!w || UI.film || UI.pv || UI.playing) return null; const WG = G.WG, T = w.t || 64; if (S.cam.d > T * 3.2) return null;
+    WG.reg(w); const P = WG.parse(w.key), ray = R.ray(x, y); if (!ray) return null; const hf = P.n * T / 2, o = ray.o, d = ray.d, seen = {}, tiles = []; let tg = 1500;
+    for (let t = 0; t < 1500; t += T / 3){ const px = o[0] + d[0] * t, py = o[1] + d[1] * t, pz = o[2] + d[2] * t;
+      if (Math.abs(px) < hf && Math.abs(pz) < hf && py < WG.height(px, pz, P) - 0.2){ tg = t; }
+      const tx = Math.floor((px + hf) / T), tz = Math.floor((pz + hf) / T), lx = px + hf - tx * T, lz = pz + hf - tz * T;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++){ if ((a === -1 && lx > 9) || (a === 1 && lx < T - 9) || (b === -1 && lz > 9) || (b === 1 && lz < T - 9)) continue; const X = tx + a, Z = tz + b; if (X < 0 || Z < 0 || X >= P.n || Z >= P.n || seen[X + "," + Z]) continue; seen[X + "," + Z] = 1; tiles.push([X, Z]); }
+      if (tg < 1500) break; }
+    let best = null, bs = 1e9;
+    tiles.forEach(function(tl){ ["tree", "rock", "bush"].forEach(function(src){ WG.inst(P, tl[0], tl[1], src).forEach(function(q){
+      const gm = decoGeom(src, q), a = [q[0], q[1], q[2]], w0 = [o[0] - a[0], o[1] - a[1], o[2] - a[2]], bb = d[1], dd = d[0] * w0[0] + d[1] * w0[1] + d[2] * w0[2], ee = w0[1], den = 1 - bb * bb; let v = den < 1e-6 ? gm.h / 2 : (ee - bb * dd) / den; v = Math.max(0, Math.min(gm.h, v));
+      const sp = [a[0], a[1] + v, a[2]]; let sr = (sp[0] - o[0]) * d[0] + (sp[1] - o[1]) * d[1] + (sp[2] - o[2]) * d[2]; if (sr < 0.5 || sr > tg + 3) return; const cp = [o[0] + d[0] * sr, o[1] + d[1] * sr, o[2] + d[2] * sr], dist = Math.hypot(cp[0] - sp[0], cp[1] - sp[1], cp[2] - sp[2]), tol = gm.r + 0.03 * sr; if (dist > tol) return;
+      const sc = sr * (0.55 + 0.45 * dist / tol); if (sc < bs){ bs = sc; best = { src:src, q:q, tx:tl[0], tz:tl[1] }; } }); }); });
+    return best;
+  }
+  function decoSync(r){ if (r){ const xd = r.xd; xd.n = r.n; xd.sg = G.WG.xdSign(xd); G.WG.xdReg(xd); return W.owRetile(S); } const w = S.world, xd = w.xd; xd.n = w.n; xd.sg = G.WG.xdSign(xd); G.WG.reg(w); return W.owRetile(S); }
+  function decoTake(h){
+    const w = WO(), WG = G.WG, L = ({ tree:"t", rock:"r", bush:"b", grass:"g" })[h.src] + h.q[6]; let key = h.tx + "," + h.tz, isl = null, xd;
+    if (w.arch){ const L0 = WG.arIsl(WG.parse(w.key), h.tx, h.tz); isl = L0 && W.arIsl(w, L0.id); if (!isl) return; key = (h.tx - L0.gi) + "," + (h.tz - L0.gj); if (!isl.xd) isl.xd = { id:ST.uid(), n:isl.n, ex:{}, z:[] }; xd = isl.xd; }
+    snap(); if (!isl){ if (!w.xd) w.xd = { id:ST.uid(), n:w.n, ex:{}, z:[] }; xd = w.xd; } if (!xd.ex) xd.ex = {}; xd.ex[key] = (xd.ex[key] ? xd.ex[key] + "," : "") + L;
+    if (!isl && w.key.split(":")[4] !== xd.id) decoFirst();
+    decoSync(isl);
+    const q = h.q, out = W.place(S, decoPrefab(h.src, q), [q[0], q[1], q[2]], q[3], q[4] * 180 / Math.PI, null), first = out[0]; if (!first){ changed(); return; }
+    if (out.group) out.group.owEx = true; else first.owEx = true; if (isl) (out.group || first).isl = isl.id;
+    UI.sel = out.group ? { t:"g", id:out.group.id } : { t:"o", id:first.id }; UI.multi = null; UI.key = null; UI.tool = "move"; changed();
+    ST.toast((h.src === "rock" ? "🪨 Rocher" : h.src === "bush" ? "🌿 Buisson" : "🌲 Arbre") + " à toi : déplace-le, tourne-le, change-le ou supprime-le. ↶ pour annuler.", 3600);
+  }
+  /* La première fois, on ajoute l'identifiant du décor dans la clé du monde (sans régénérer le terrain) */
+  function decoFirst(){
+    const w = S.world, xd = w.xd, WG = G.WG, old = w.key, parts = old.split(":"); while (parts.length < 4) parts.push(""); const nk = parts.slice(0, 4).concat([xd.id]).join(":");
+    WG.xdReg(xd); w.key = nk; (S.objs || []).forEach(function(o){ if (o.wk && o.wk.indexOf(old) === 0) o.wk = nk + o.wk.slice(old.length); });
+    G.meshVer++;
+  }
+  function decoStats(xd){ if (!xd) return null; let a = 0; Object.keys(xd.ex || {}).forEach(function(k){ a += String(xd.ex[k]).split(",").filter(Boolean).length; }); return { taken:a, zones:(xd.z || []).length }; }
+  function decoReplaceSheet(){
+    const n = node(); if (!n || !n.pf) return; const keys = ["tree", "pine", "palm", "deadtree", "cactus", "bush", "rock", "flower", "mushroom", "crystal", "pumpkin", "coral", "seaweed"].filter(function(k){ return W.PREFABS[k]; });
+    const mine = (MODELS || []).slice(0, 12);
+    ST.sheet('<h3>🔁 Changer de modèle</h3><p class="st-muted" style="margin:0 0 6px">Garde la place, l\'orientation et la taille. Choisis ce qui remplace « ' + esc(n.name || "") + ' ».</p><div class="d3-grid">' + keys.map(function(k){ const p = W.PREFABS[k]; return '<button type="button" class="d3-it" data-k="pf:' + k + '"><b>' + p.e + "</b>" + esc(p.n) + "</button>"; }).join("") + "</div>" +
+      (mine.length ? '<div class="st-sec">Mes modèles</div><div class="d3-grid">' + mine.map(function(m){ return '<button type="button" class="d3-it" data-k="md:' + esc(m.id) + '"><b>🧱</b>' + esc(m.name || "Modèle") + "</button>"; }).join("") + "</div>" : "") + '<button type="button" class="st-b" data-k="close">Annuler</button>', function(k){
+        if (k === "close") return; const sel = UI.sel, nn = node(); if (!nn || !sel) return; const il = nn.isl, pos = nn.pos.slice(), ry = (nn.rot && nn.rot[1]) || 0, sc = (nn.scl && nn.scl[0]) || 1, nm = nn.name;
+        snap(); const rm = function(){ if (sel.t === "g"){ S.objs = S.objs.filter(function(o){ return o.group !== sel.id; }); S.groups = S.groups.filter(function(g){ return g.id !== sel.id; }); } else S.objs = S.objs.filter(function(o){ return o.id !== sel.id; }); };
+        if (k.indexOf("pf:") === 0){ rm(); const out = W.place(S, k.slice(3), pos, sc, ry, null); if (out[0]){ if (out.group) out.group.owEx = true; else out[0].owEx = true; if (il) (out.group || out[0]).isl = il; UI.sel = out.group ? { t:"g", id:out.group.id } : { t:"o", id:out[0].id }; } UI.key = null; changed(); ST.toast("🔁 Modèle changé"); return; }
+        if (k.indexOf("md:") === 0){ const id = k.slice(3); ST.idb.get("model:" + id).then(function(md){ if (!md || !md.bake || !md.bake.length){ ST.toast("Modèle introuvable."); return; } return Promise.all(md.bake.map(function(b){ return G.CUSTOM[b.mesh] ? null : ST.idb.get("d3:mesh:" + b.mesh).then(function(m){ if (m) G.CUSTOM[b.mesh] = m; }); })).then(function(){
+          rm(); const grp = { id:ST.uid(), name:md.name, pos:pos, rot:[0, ry, 0], scl:[sc, sc, sc], vis:true, model:md.id, mv:md.ver, owEx:true, isl:il }; S.groups.push(grp); modelParts(md, grp.id).forEach(function(o2){ S.objs.push(o2); }); UI.sel = { t:"g", id:grp.id }; UI.key = null; changed(); ST.toast("🔁 Remplacé par « " + md.name + " »"); }); }); } });
+  }
   function pKit(){
     const ks = W.kitStyle || "medieval";
     return '<div class="d3-how"><b>🏘 Design modulaire</b><span>Au lieu de modéliser chaque bâtiment, on fabrique quelques <b>pièces de 3 m</b> (mur, mur à porte, mur à fenêtre, angle, toit, escalier…) qui s\'emboîtent sur une grille. Avec 12 pièces et 5 styles, tu bâtis des dizaines de maisons différentes, sans jamais recommencer.</span></div>' +
@@ -10610,6 +10910,56 @@ window.G3D_SRC(window.STUDIO);
       h += '<div class="st-row"><span class="d3-tag">◆ à ' + k.tm.toFixed(2) + ' s</span><span class="st-muted">Arrivée :</span></div><div class="st-row">' + G.EASES.map(function(e){ return '<button type="button" class="st-b sm' + ((k.e || "smooth") === e[0] ? " on" : "") + '" data-a="kease" data-k="' + e[0] + '">' + e[1] + "</button>"; }).join("") + '</div><div class="st-row"><button type="button" class="st-b sm" data-a="kdel" style="color:#ff8a9b">' + IC("trash") + 'Supprimer cette clé</button><button type="button" class="st-b sm" data-a="kdup">Copier cette pose ici</button></div>'; }
     else h += '<span class="st-muted">' + (ks.length ? "Touche un losange orange dans la frise pour le régler (vitesse, rebond…), ou glisse-le pour changer son moment." : "Aucune pour l'instant : choisis une animation ci-dessus, ou déplace l'objet avec REC allumé.") + "</span>";
     if (ks.length) h += '<button type="button" class="st-b sm" data-a="kclear">Effacer l\'animation de cet objet</button>';
+    return h;
+  }
+  /* ---------- Caméra : vue du joueur (aperçu fidèle au jeu) + options de la vue d'édition ---------- */
+  const PCAM_G = { fps:1, souls:1, platform:1, survival:1 };
+  const PCAM_K = [["camDist","Distance du joueur ×",0.2,5,0.05,"Plus petit = caméra collée au personnage, plus grand = on voit loin autour."],["camH","Hauteur du point regardé (m)",-2,6,0.05,"Monte ou descend ce que la caméra regarde."],["camAng","Angle vers le bas (°)",-45,60,1,"Plus grand = vue plongeante, de plus haut."],["camSide","Décalage épaule (m)",-2,2,0.05,"Décale le personnage à gauche ou à droite de l'écran."],["camFov","Champ de vision (+/- °)",-35,35,1,"Plus grand = on voit plus large."],["camShake","Tremblements ×",0,2,0.1,"0 = jamais de tremblement de l'écran."]];
+  function pcStart(){ const g = (S.groups || []).find(function(q){ return q.ent && q.ent.type === "start"; }); return g ? { pos:g.pos.slice(), yaw:(g.rot[1] || 0) * Math.PI / 180 } : null; }
+  function pcGet(k){ const v = GOPT && GOPT.camGet ? +GOPT.camGet(k) : NaN; return isFinite(v) ? v : ({ camDist:1, camH:0, camAng:0, camSide:0, camFov:0, camShake:1 })[k]; }
+  function pcam(){
+    const g = GOPT && GOPT.genre, st = pcStart(); if (MODE !== "game" || !PCAM_G[g] || !st || !ov) return null;
+    const cw = ov.width || 360, ch = ov.height || 400, fr = (UI.pv && UI.pv.fr) || "full", D2R = Math.PI / 180; let asp = cw / ch, fw = cw, fh = ch;
+    if (fr !== "full"){ asp = fr === "v" ? 9 / 16 : 16 / 9; fh = ch; fw = fh * asp; if (fw > cw){ fw = cw; fh = fw / asp; } }
+    const FPS = g === "fps", SOULS = g === "souls", PLAT = g === "platform", SURV = g === "survival", camFov = pcGet("camFov");
+    const vfov = function(h){ return ST.clamp(2 * Math.atan(Math.tan(h * D2R / 2) / asp) / D2R, 42, 80); };
+    const yaw = st.yaw + Math.PI, p0 = SOULS || PLAT ? -0.12 : 0; let eye, tgt, fov, orb;
+    if (FPS){ eye = [st.pos[0], st.pos[1] + 1.62, st.pos[2]]; const cp = Math.cos(p0), f = [-Math.sin(yaw) * cp, Math.sin(p0), -Math.cos(yaw) * cp]; tgt = [eye[0] + f[0], eye[1] + f[1], eye[2] + f[2]]; fov = vfov(88 + camFov);
+      orb = { yaw:yaw, pitch:-p0, d:3, t:[eye[0] + f[0] * 3, eye[1] + f[1] * 3, eye[2] + f[2] * 3], fov:S.cam.fov || 50 }; }
+    else { let pitch = p0 + (SOULS ? 0.3 : PLAT ? 0.42 : 0.18), dist; const P = st.pos;
+      if (SURV){ const r = [Math.cos(yaw), 0, -Math.sin(yaw)]; tgt = [P[0] + r[0] * 0.62, P[1] + 1.6, P[2] + r[2] * 0.62]; dist = 3.1; } else if (SOULS){ tgt = [P[0], P[1] + 1.55, P[2]]; dist = 4.6; } else { tgt = [P[0], P[1] + 1.3, P[2]]; dist = 7.5; }
+      if (asp < 0.91){ dist *= SURV ? 1.25 : 1.45; tgt[1] += 0.35; }
+      dist *= pcGet("camDist") || 1; tgt[1] += pcGet("camH"); pitch += pcGet("camAng") * D2R; const sd = pcGet("camSide"); tgt[0] += Math.cos(yaw) * sd; tgt[2] += -Math.sin(yaw) * sd;
+      const cp = Math.cos(pitch), off = [Math.sin(yaw) * cp, Math.sin(pitch), Math.cos(yaw) * cp]; eye = [tgt[0] + off[0] * dist, tgt[1] + off[1] * dist, tgt[2] + off[2] * dist]; fov = vfov(80 + camFov);
+      orb = { yaw:yaw, pitch:pitch, d:dist, t:tgt.slice(), fov:S.cam.fov || 50 }; }
+    const fovC = fh < ch - 0.5 ? 2 * Math.atan(Math.tan(fov * D2R / 2) * ch / fh) / D2R : fov;
+    return { eye:eye, t:tgt, fov:fovC, far:2500, orb:orb, fr:{ fw:fw, fh:fh, cw:cw, ch:ch } };
+  }
+  function exitPv(){ if (!UI.pv) return; const c = pcam(); UI.pv = null; if (c && c.orb) S.cam = Object.assign({}, S.cam, c.orb); if (root && UI.tab === "view") refreshPanel(); }
+  function drawPv(){
+    const x = ov.getContext("2d"), c = UI.pv && pcam(); x.clearRect(0, 0, ov.width, ov.height); if (!c) return; const F = c.fr, x0 = (F.cw - F.fw) / 2, y0 = (F.ch - F.fh) / 2, k = ov.width / Math.max(1, (cv.clientWidth || ov.width));
+    x.fillStyle = "rgba(4,6,16,.78)"; if (F.fw < F.cw - 1){ x.fillRect(0, 0, x0, F.ch); x.fillRect(F.cw - x0, 0, x0, F.ch); } if (F.fh < F.ch - 1){ x.fillRect(0, 0, F.cw, y0); x.fillRect(0, F.ch - y0, F.cw, y0); }
+    x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = Math.max(2, 2 * k); x.strokeRect(x0 + x.lineWidth / 2, y0 + x.lineWidth / 2, F.fw - x.lineWidth, F.fh - x.lineWidth);
+    x.fillStyle = "rgba(255,255,255,.85)"; x.font = "bold " + Math.round(13 * k) + "px sans-serif"; x.textAlign = "left"; x.fillText("👁 Vue du joueur", x0 + 10 * k, y0 + 22 * k);
+  }
+  function fmtDist(d){ return d >= 1000 ? fr(d / 1000, 2) + " km" : d >= 10 ? Math.round(d) + " m" : d >= 1 ? fr(d, 1) + " m" : Math.round(d * 100) + " cm"; }
+  function pView(){
+    const c = S.cam, g = GOPT && GOPT.genre, can = MODE === "game" && PCAM_G[g] && GOPT.camGet, st = pcStart(); let h = "";
+    if (can){
+      h += '<div class="d3-how"><b>👁 Vue du joueur</b><span>Voici ce que verra le joueur quand le jeu démarre. Change les curseurs ci-dessous : la vue au-dessus se met à jour toute seule. Les mêmes réglages servent dans le vrai jeu.</span></div>';
+      h += '<button type="button" class="st-b pri" data-a="pvon" style="justify-content:center;padding:12px;margin-top:6px">' + (UI.pv ? "✕ Quitter la vue du joueur" : "👁 Voir comme le joueur") + "</button>";
+      if (!st) h += '<span class="st-muted">⚠ Il n\'y a pas encore de point de départ : pose-le dans l\'onglet 🎮 Jeu pour voir la caméra du joueur.</span>';
+      h += '<div class="st-f2"><span>Cadre de l\'écran</span><div class="st-row">' + [["full", "Plein"], ["v", "📱 Vertical"], ["h", "📱 Horizontal"]].map(function(f){ return '<button type="button" class="st-b sm' + ((UI.pvFr || "full") === f[0] ? " on" : "") + '" data-a="pvfr" data-k="' + f[0] + '">' + f[1] + "</button>"; }).join("") + "</div></div>";
+      h += '<div class="st-sec">Réglages de la caméra du jeu</div>';
+      PCAM_K.forEach(function(q){ if (g === "fps" && ["camDist", "camH", "camAng", "camSide"].indexOf(q[0]) >= 0) return; const v = pcGet(q[0]); h += '<label class="st-f">' + q[1] + '<input type="range" data-cv="' + q[0] + '" min="' + q[2] + '" max="' + q[3] + '" step="' + q[4] + '" value="' + v + '"><output>' + fr(v, q[4] < 1 ? 2 : 0) + '</output></label><span class="st-muted" style="display:block;margin:-4px 0 6px">' + q[5] + "</span>"; });
+      h += '<button type="button" class="st-b sm" data-a="pvreset">↺ Remettre les réglages d\'origine</button><span class="st-muted">En vrai, la caméra se rapproche aussi quand un mur ou un arbre la gêne (pas montré ici).</span>';
+    } else if (MODE === "game") h += '<div class="d3-how"><b>👁 Vue du joueur</b><span>Ce type de jeu a sa propre caméra (réglée dans l\'onglet 🎮 Jeu → Réglages). Ici tu règles ta <b>vue d\'édition</b> ci-dessous.</span></div>';
+    h += '<div class="st-sec">🎥 Ma vue dans l\'éditeur</div>' + sl("Champ de vision (°)", "cam.fov", c.fov || 50, 15, 110, 1);
+    const lv = Math.round(100 * Math.log(Math.max(0.05, c.d) / 0.05) / Math.log(120000));
+    h += '<label class="st-f">Distance : <b data-dv>' + fmtDist(c.d) + '</b><input type="range" data-cd min="0" max="100" step="0.5" value="' + lv + '"></label><span class="st-muted" style="display:block;margin:-4px 0 6px">De 5 cm jusqu\'à 6 km : pince avec 2 doigts (ou molette) pour zoomer aussi.</span>';
+    h += '<div class="st-row"><button type="button" class="st-b sm" data-a="vwz" data-k="0.5">➕ Plus près</button><button type="button" class="st-b sm" data-a="vwz" data-k="2">➖ Plus loin</button><button type="button" class="st-b sm" data-a="frame">⌖ Cadrer</button><button type="button" class="st-b sm" data-a="views">🎲 Face, côté, dessus…</button></div>';
+    const V = S.views || [];
+    h += '<div class="st-sec">📌 Mes vues enregistrées (' + V.length + "/8)</div>" + (V.length ? '<div style="display:grid;gap:4px">' + V.map(function(q, i){ return '<div class="d3-row"><span data-a="vwgo" data-k="' + i + '">📌 ' + esc(q.n) + '</span><button type="button" class="st-b sm" data-a="vwdel" data-k="' + i + '">✕</button></div>'; }).join("") + "</div>" : '<span class="st-muted">Place la vue comme tu veux, puis enregistre-la pour y revenir en un geste.</span>') + '<button type="button" class="st-b sm" data-a="vwsave"' + (V.length >= 8 ? " disabled" : "") + '>📌 Enregistrer cette vue</button>';
     return h;
   }
   function pCam(){
@@ -10795,7 +11145,31 @@ window.G3D_SRC(window.STUDIO);
       case "owground": { snap(); let n = 0; (S.groups || []).forEach(function(g){ if (g.owScat){ g.pos[1] = W.heightAt(S, g.pos[0], g.pos[2]); n++; } }); changed(); ST.toast(n + " modèle(s) recollé(s) au terrain"); return; }
       case "owscatclear": { snap(); const ids = (S.groups || []).filter(function(g){ return g.owScat; }).map(function(g){ return g.id; }); S.objs = S.objs.filter(function(o2){ return ids.indexOf(o2.group) < 0; }); S.groups = S.groups.filter(function(g){ return !g.owScat; }); changed(); ST.toast(ids.length + " semis retirés"); return; }
       case "owgen": owGen(); return;
+      case "pvon": if (UI.pv) exitPv(); else { if (!pcStart()){ ST.toast("Pose d'abord le point de départ (onglet 🎮 Jeu)."); return; } UI.pv = { fr:UI.pvFr || "full" }; } refreshPanel(); dirty(); return;
+      case "pvfr": UI.pvFr = k; if (UI.pv) UI.pv.fr = k; refreshPanel(); dirty(); return;
+      case "pvreset": PCAM_K.forEach(function(q){ if (GOPT && GOPT.camSet) GOPT.camSet(q[0], null); }); refreshPanel(); dirty(); ST.toast("Caméra du jeu remise comme au début"); return;
+      case "vwz": leaveFilm(); S.cam.d = ST.clamp(S.cam.d * +k, 0.04, 6000); autosave(); refreshPanel(); dirty(); return;
+      case "vwsave": { if (!S.views) S.views = []; if (S.views.length >= 8) return; leaveFilm(); snap(); S.views.push({ n:"Vue " + (S.views.length + 1), cam:clone(S.cam) }); changed(); ST.toast("📌 Vue enregistrée"); return; }
+      case "vwgo": { const q = (S.views || [])[+k]; if (!q) return; leaveFilm(); S.cam = clone(q.cam); autosave(); refreshPanel(); dirty(); return; }
+      case "vwdel": { if (!S.views) return; snap(); S.views.splice(+k, 1); changed(); return; }
       case "owsc": scOpen(); return;
+      case "aradd": amNew(); return;
+      case "arsel": amPick(k); return;
+      case "arfit": amFit(); amDraw(); return;
+      case "arover": owCam("over"); return;
+      case "arcam": { const r = W.arIsl(WO(), k); if (r) amFocus(r); return; }
+      case "arren": { const r = W.arIsl(WO(), k); if (!r) return; ST.ask("Nom de l'île", [{ k:"n", v:r.name, l:"Nom" }], function(v){ const nm = String(v.n || "").trim().slice(0, 28); if (!nm) return; snap(); r.name = nm; W.arTouch(S); changed(); refreshPanel(); }); return; }
+      case "ardup": { const r = W.arIsl(WO(), k); if (!r) return; snap(); const c = W.arAdd(S, JSON.parse(JSON.stringify(r.o)), { ents:MODE === "game", name:r.name + " (copie)", ed:r.ed ? JSON.parse(JSON.stringify(r.ed)) : undefined, nostart:true, fx:r.gx + r.n + 2, fz:r.gz }); if (!c){ ST.toast("Plus de place dans l'océan."); return; } amS().sel = c.id; amS().mode = "edit"; amLoadDraft(c); amFit(); changed(); refreshPanel(); ST.toast("⧉ Île dupliquée"); return; }
+      case "ardel": { const r = W.arIsl(WO(), k); if (!r) return; ST.confirm("Retirer « " + r.name + " » du monde (avec ses ennemis, ses lieux et son décor retouché) ?", "🗑 Retirer", function(){ snap(); W.arDelete(S, r); W.arEnsureStart(S, { ents:MODE === "game" }); const a = amS(); if (a.sel === r.id){ a.sel = null; a.mode = "world"; } changed(); refreshPanel(); ST.toast("Île retirée"); }); return; }
+      case "arN": amS().N = +k; refreshPanel(); return;
+      case "arsize": { const a = amS(); snap(); if (!W.arResize(S, a.N)){ ST.toast("Des îles dépasseraient du nouvel océan : déplace-les ou choisis plus grand."); return; } changed(); amFit(); refreshPanel(); ST.toast("🌊 Océan de " + amKm(S.world.n)); return; }
+      case "artheme": snap(); W.arTheme(S, +k); changed(); refreshPanel(); return;
+      case "arview": { snap(); S.world.view = +k; S.world.o.view = +k; S.env.fog.d = Math.round(34.6 / (+k * 64) * 100) / 100; changed(); refreshPanel(); return; }
+      case "arnew": { const a2 = amS(); if (WO() && !WO().arch){ ST.confirm("Remplacer ton monde actuel par un océan vide de " + amKm(a2.N) + " ? (↶ pour annuler)", "🌊 Remplacer", arNewOcean); return; } arNewOcean(); return; }
+      case "arfrom": { const a = amS(); ST.confirm("Mettre ton monde actuel dans un océan de " + amKm(a.N) + " ? Il devient « Île principale » (↶ pour annuler).", "🌊 Oui", function(){ snap(); const rec = W.arFromWorld(S, a.N, { ents:MODE === "game" }); if (!rec){ ST.toast("Impossible : choisis un océan plus grand."); return; } a.sel = rec.id; a.mode = "edit"; a.v = null; a.th = {}; amLoadDraft(rec); amFit(); amFocus(rec); changed(); refreshPanel(); ST.toast("🌊 Ton monde est maintenant une île dans l'océan"); }); return; }
+      case "arflat": ST.confirm("Retirer le monde-océan et toutes ses îles ?", "🗑 Retirer", function(){ snap(); W.owClear(S); amS().sel = null; UI.ow = null; UI.owx = null; changed(); refreshPanel(); }); return;
+      case "decorepl": decoReplaceSheet(); return;
+      case "owdecoclear": ST.confirm("Remettre tout le décor généré comme au début (les arbres que tu as pris restent des objets à toi) ?", "↩ Remettre", function(){ const w = WV(); if (!w || !w.xd) return; snap(); w.xd.ex = {}; w.xd.z = []; decoSync(w._isl); changed(); ST.toast("🌲 Décor généré remis"); }); return;
       case "owedclear": ST.confirm("Retirer toutes tes retouches de relief et de biomes ?", "↩ Retirer", function(){ owApplyEd(null); }); return;
       case "owclear": snap(); W.owClear(S); changed(); ST.toast("Monde généré retiré"); return;
       case "kitstyle": W.kitStyle = k; refreshPanel(); ST.toast("Style « " + W.KITSTYLES[k].n + " » : les prochaines pièces l'utiliseront"); return;
@@ -10894,7 +11268,10 @@ window.G3D_SRC(window.STUDIO);
 
   /* ---------- Saisie (curseurs, champs) ---------- */
   function onInput(e){
-    const t = e.target; if (t.hasAttribute && t.hasAttribute("data-ow")){ const o = owS(), f = t.getAttribute("data-ow"); o[f] = +t.value; const out = t.parentNode.querySelector("output"); if (out) out.textContent = owFmt(f, +t.value); owDraw(true); return; }
+    const t = e.target; if (t.hasAttribute && t.hasAttribute("data-ow")){ const o = owS(), f = t.getAttribute("data-ow"); o[f] = +t.value; const out = t.parentNode.querySelector("output"); if (out) out.textContent = owFmt(f, +t.value); if (f === "size"){ const hs = root.querySelector("#ow-h-size"); if (hs) hs.innerHTML = owWarn(+t.value); } owDraw(true); return; }
+    if (t.hasAttribute && t.hasAttribute("data-am")){ const a = amS(); a.N = +t.value; const out = t.parentNode.querySelector("output"); if (out) out.textContent = amKm(a.N); const wr = root.querySelector("#am-warn"); if (wr) wr.innerHTML = amWarn(a.N); return; }
+    if (t.hasAttribute && t.hasAttribute("data-cv")){ const k = t.getAttribute("data-cv"), out = t.parentNode.querySelector("output"); if (GOPT && GOPT.camSet) GOPT.camSet(k, +t.value); if (out) out.textContent = fr(+t.value, +t.step < 1 ? 2 : 0); dirty(); return; }
+    if (t.hasAttribute && t.hasAttribute("data-cd")){ leaveFilm(); S.cam.d = 0.05 * Math.pow(120000, +t.value / 100); const b = t.parentNode.querySelector("[data-dv]"); if (b) b.textContent = fmtDist(S.cam.d); dirty(); clearTimeout(onInput.ct); onInput.ct = setTimeout(autosave, 500); return; }
     if (t.hasAttribute && t.hasAttribute("data-owx")){ const x = owX(), f = t.getAttribute("data-owx"); x[f] = +t.value; const out = t.parentNode.querySelector("output"); if (out) out.textContent = f === "mscale" ? "×" + x[f] : x[f]; return; }
     if (t.hasAttribute && t.hasAttribute("data-lq")){ UI.lq = t.value; clearTimeout(onInput.lt); onInput.lt = setTimeout(function(){ refreshPanel(); const n2 = root.querySelector("[data-lq]"); if (n2){ n2.focus(); try { n2.setSelectionRange(n2.value.length, n2.value.length); } catch(x){} } }, 250); return; }
     if (MODE === "game" && t.hasAttribute && t.hasAttribute("data-ge")){ if (GOPT.input) GOPT.input(t, API, e.type); autosave(); return; }
@@ -10916,7 +11293,7 @@ window.G3D_SRC(window.STUDIO);
   }
   function refreshChromeLite(){ const n = node(), sw = root.querySelector(".d3-qa .sw"); if (n && sw){ const col = UI.sel.t === "g" ? (partsOf(n.id)[0] || {}).color : n.color; sw.style.background = col; } }
   function onChange(e){
-    const t = e.target; if (MODE === "game" && t.hasAttribute && t.hasAttribute("data-ge")){ if (GOPT.input) GOPT.input(t, API, "change"); autosave(); return; }
+    const t = e.target; if (t.hasAttribute && t.hasAttribute("data-am")){ refreshPanel(); return; } if (MODE === "game" && t.hasAttribute && t.hasAttribute("data-ge")){ if (GOPT.input) GOPT.input(t, API, "change"); autosave(); return; }
     if (t.hasAttribute && t.hasAttribute("data-pj")){ const g = rigG(); if (g && UI.psl){ const b = UI.psl.before; UI.psl = null; poseCommit(g, b); } return; }
     if (!t.getAttribute("data-f") && !t.getAttribute("data-tf")) return;
     if (UI.sliding){ UI.sliding = false; if (node() && UI.before) commitNode(UI.sel, UI.before); UI.before = null; }
@@ -11374,7 +11751,7 @@ window.G3D_SRC(window.STUDIO);
     if (!ptrs[e.pointerId]){ if (UI.mode === "sculpt" && e.pointerType === "mouse"){ mats(); const hit = pickFace(p[0], p[1], PI); UI.hover = hit ? hit.p : null; need(); } return; }
     ptrs[e.pointerId] = p; if (!drag) return; const ids = Object.keys(ptrs);
     if (drag.kind === "two" && ids.length >= 2){ const a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      UI.cam.d = Math.max(0.15, Math.min(400, drag.cam.d * drag.d0 / Math.max(10, d))); pan(drag.cam, c[0] - drag.c0[0], c[1] - drag.c0[1]); need(); return; }
+      UI.cam.d = Math.max(0.02, Math.min(6000, drag.cam.d * drag.d0 / Math.max(10, d))); pan(drag.cam, c[0] - drag.c0[0], c[1] - drag.c0[1]); need(); return; }
     if (!drag.moved && Math.hypot(p[0] - drag.x0, p[1] - drag.y0) > 7) drag.moved = true;
     if (drag.kind === "orbit" && drag.moved){ UI.cam.yaw -= (p[0] - drag.lx) * 0.0085; UI.cam.pitch = Math.max(-1.45, Math.min(1.5, UI.cam.pitch + (p[1] - drag.ly) * 0.0065)); need(); }
     else if (drag.kind === "xf" && drag.moved) moveXf(p);
@@ -11397,7 +11774,7 @@ window.G3D_SRC(window.STUDIO);
     if (!d.moved && Date.now() - d.t0 < 550) tap(p[0], p[1]); else autosave(); }
   function pan(c0, dx, dy){ const k = c0.d * 0.0021, yaw = c0.yaw, r = [Math.cos(yaw), 0, -Math.sin(yaw)], up = [-Math.sin(c0.pitch) * Math.sin(yaw), Math.cos(c0.pitch), -Math.sin(c0.pitch) * Math.cos(yaw)];
     UI.cam.t = [c0.t[0] - r[0] * dx * k + up[0] * dy * k, c0.t[1] - r[1] * dx * k + up[1] * dy * k, c0.t[2] - r[2] * dx * k + up[2] * dy * k]; }
-  function onWheel(e){ e.preventDefault(); UI.cam.d = Math.max(0.15, Math.min(400, UI.cam.d * Math.exp(e.deltaY * 0.0012))); need(); }
+  function onWheel(e){ e.preventDefault(); UI.cam.d = Math.max(0.02, Math.min(6000, UI.cam.d * Math.exp(e.deltaY * 0.0012))); need(); }
   function tap(x, y){ mats(); const m = UI.mode;
     if (m === "bone"){ const hh = pickFace(x, y, null); if (hh && hh.pi !== PI){ PI = hh.pi; clearSel(); buildBuffers(); } refreshPanel(); hud(); return; }
     if (m === "obj" || m === "paint" || m === "sculpt"){ const h = pickFace(x, y, m === "obj" ? null : PI);
@@ -13767,7 +14144,7 @@ window.G3D_SRC(window.STUDIO);
 
     /* ---------- Boucle ---------- */
     let raf = 0, last = performance.now(), running = true, lookX = 0, lookY = 0;
-    const frameObjs = [], sceneR = { env:env, objs:frameObjs, groups:[] }, cam = { yaw:0, pitch:0, d:5, t:[0,0,0], fov:60 };
+    const frameObjs = [], sceneR = { env:env, objs:frameObjs, groups:[] }, cam = { yaw:0, pitch:0, d:5, t:[0,0,0], fov:60 }; cam.far = scene.world ? Math.max(600, (scene.world.view || 3) * (scene.world.t || 64) * 1.6 + 150) : 600; if (scene.world && scene.world.arch) cam.near = 0.3;
     function resize(){ const q = QS.quality || 0.75, dpr = Math.min(window.devicePixelRatio || 1, q >= 1 ? 2 : q >= 0.75 ? 1.5 : 1), w = host.clientWidth, h = host.clientHeight; const W2 = Math.max(2, Math.round(w * dpr)), H2 = Math.max(2, Math.round(h * dpr)); if (cv.width !== W2 || cv.height !== H2){ cv.width = W2; cv.height = H2; } }
     function vfov(hfov){ const asp = cv.width / Math.max(1, cv.height); return clamp(2 * Math.atan(Math.tan(hfov * D2R / 2) / asp) / D2R, 42, 80); }
 
@@ -16027,7 +16404,7 @@ window.G3D_SRC(window.STUDIO);
   const MUS = [["action","Action"],["souls","Sombre (souls)"],["boss","Boss"],["platform","Plateforme"],["survival","Survie"],["calm","Calme"],["town","Village"],["field","Aventure"],["dungeon","Donjon"],["battle","Combat"]];
   function FIELDS(g){
     const diff = ["diff","Difficulté", "range", 0.5, 2.5, 0.1, "Multiplie la vie et les dégâts des ennemis."], mus = ["music","Musique du niveau","select", MUS];
-    const CAM3 = [["_c","🎥 Caméra : comment elle suit ton personnage","sec"],["camDist","Caméra : distance ×","range",0.4,2.5,0.05,"Plus petit = caméra collée au personnage."],["camH","Caméra : hauteur (m)","range",-1,3,0.05,"Monte ou descend le point que la caméra regarde."],["camAng","Caméra : angle vers le bas (°)","range",-20,45,1,"Plus grand = vue plongeante, de plus haut."],["camSide","Caméra : décalage épaule (m)","range",-1.5,1.5,0.05,"Décale le personnage à gauche ou à droite de l'écran (vue épaule)."],["camFov","Caméra : champ de vision (+/- °)","range",-25,25,1,"Plus grand = on voit plus large."],["camShake","Caméra : tremblements ×","range",0,2,0.1,"0 = jamais de tremblement de l'écran."],["sens","Caméra : sensibilité du doigt ×","range",0.3,3,0.05]], CAMF = CAM3.filter(function(c){ return ["_c","camFov","camShake","sens"].indexOf(c[0]) >= 0; });
+    const CAM3 = [["_c","🎥 Caméra : comment elle suit ton personnage","sec"],["camDist","Caméra : distance ×","range",0.2,5,0.05,"Plus petit = caméra collée au personnage."],["camH","Caméra : hauteur (m)","range",-2,6,0.05,"Monte ou descend le point que la caméra regarde."],["camAng","Caméra : angle vers le bas (°)","range",-45,60,1,"Plus grand = vue plongeante, de plus haut."],["camSide","Caméra : décalage épaule (m)","range",-2,2,0.05,"Décale le personnage à gauche ou à droite de l'écran (vue épaule)."],["camFov","Caméra : champ de vision (+/- °)","range",-35,35,1,"Plus grand = on voit plus large."],["camShake","Caméra : tremblements ×","range",0,2,0.1,"0 = jamais de tremblement de l'écran."],["sens","Caméra : sensibilité du doigt ×","range",0.3,3,0.05]], CAMF = CAM3.filter(function(c){ return ["_c","camFov","camShake","sens"].indexOf(c[0]) >= 0; });
     const EN = [["_e","👾 Ennemis et combat","sec"],["eHp","Vie des ennemis ×","range",0.3,4,0.1,"1 = normal, 2 = deux fois plus de vie."],["eDmg","Dégâts des ennemis ×","range",0.2,4,0.1],["eSpd","Vitesse des ennemis ×","range",0.4,2.5,0.05],["regen","Régénération de ta vie (PV par seconde)","range",0,30,1,"0 = pas de régénération."],["killHeal","Vie gagnée par ennemi vaincu","range",0,100,5],["eBoom","Tous les ennemis explosent à leur mort","toggle"],["eBoomDmg","Dégâts de ces explosions","range",5,150,5,"Attention : l'explosion te blesse si tu es trop près !"]];
     return ({
       fps:[["hp","Points de vie","range",20,400,10,"La vie du joueur."],["armor","Armure de départ","range",0,100,5,"Absorbe 2/3 des dégâts."],["speed","Vitesse","range",3,12,0.1],["jump","Saut","range",3,14,0.1],["grav","Gravité","range",8,40,1,"Plus c'est haut, plus on retombe vite."],["weapons","Armes de départ","multi",[["pistol","Pistolet"],["rifle","Fusil d'assaut"],["shotgun","Fusil à pompe"],["rocket","Lance-roquettes"]]],["nWaves","Nombre de vagues","range",1,15,1,"Utilisé s'il y a des points d'apparition."],["waveBreak","Pause entre vagues (s)","range",2,25,1],["aimAssist","Aide à la visée","toggle"],["radar","Radar","toggle"],diff,mus,["win","Condition de victoire","select",[["auto","Automatique"],["waves","Survivre aux vagues"],["killall","Tuer tous les ennemis"],["boss","Vaincre le boss"],["rules","Seulement par une règle"]]],["objective","Objectif affiché","text"]].concat(EN, CAMF),
@@ -16369,7 +16746,7 @@ window.G3D_SRC(window.STUDIO);
       addEnt:function(S, k, p){ const pp = k.split(":"), type = pp[0], kind = pp[1]; const o = {}; if (type === "enemy") o.kind = kind; if (type === "pickup") o.kind = kind; if (type === "start"){ S.groups.filter(function(g){ return g.ent && g.ent.type === "start"; }).forEach(function(g){ S.objs = S.objs.filter(function(q){ return q.group !== g.id; }); }); S.groups = S.groups.filter(function(g){ return !(g.ent && g.ent.type === "start"); }); }
         if (type === "zone") o.scl = [1, 1, 1]; o.ry = (Math.atan2(S.cam.t[0] - p[0], S.cam.t[2] - p[2]) * 180 / Math.PI) || 0; return GK.addEnt(S, type, p, o); },
       afterWorld:function(ns, old){ /* garde les entités du jeu */ (old.groups || []).forEach(function(g){ if (!g.ent) return; ns.groups.push(g); old.objs.forEach(function(o){ if (o.group === g.id) ns.objs.push(o); }); }); ns.cam = old.cam; },
-      panel:gamePanel, entPanel:entPanel, input:entInput, action:edAction, menu:edMenu,
+      panel:gamePanel, entPanel:entPanel, input:entInput, action:edAction, menu:edMenu, genre:P.genre, camGet:curSet, camSet:function(k, v){ if (!P.settings) P.settings = {}; if (v == null) delete P.settings[k]; else P.settings[k] = v; saveProj(); },
       stampName:function(k){ const pp = k.split(":"); if (pp[0] === "enemy") return (GK.KINDS[pp[1]] || {}).n || pp[1]; if (pp[0] === "pickup") return (GK.PICKS[pp[1]] || {}).n || pp[1]; return (GK.ENT_TYPES[pp[0]] || {}).n || pp[0]; },
       ready:function(api){ if (tab) api.tab(tab); if (pendLook){ const pl = pendLook; pendLook = null; setTimeout(function(){ api.select({ t:"g", id:pl.gids[0] }); if (pl.id) api.look(pl.gids, pl.id); else api.pickLook(pl.gids); }, 300); } } };
     ST.d3game.mount(root, gopt);
@@ -16472,7 +16849,7 @@ window.G3D_SRC(window.STUDIO);
     if (E2.tool === "hand"){ E2.pan = { x:e.clientX, y:e.clientY, ox:E2.ox, oy:E2.oy }; return; }
     const t = tileAtPt(e.clientX, e.clientY); if (["g","d","erase"].indexOf(E2.tool) >= 0){ snap2(); E2.painting = true; paint(t); } else if (E2.tool === "fill"){ snap2(); fill(t); } else if (E2.tool === "pick"){ pick(t); } else if (E2.tool === "ent"){ entTap(t); } }
   function pm(e){ const p = ptr2[e.pointerId]; if (!p) return; p.x = e.clientX; p.y = e.clientY;
-    if (E2.pinch && Object.keys(ptr2).length === 2){ const k = dist2() / E2.pinch.d, z = Math.max(0.75, Math.min(8, E2.pinch.z * k)), m = mid2(), r = E2.view.getBoundingClientRect(); E2.ox = m[0] - r.left - (E2.pinch.cx - r.left - E2.pinch.ox) * z / E2.pinch.z; E2.oy = m[1] - r.top - (E2.pinch.cy - r.top - E2.pinch.oy) * z / E2.pinch.z; E2.zoom = z; draw2(); return; }
+    if (E2.pinch && Object.keys(ptr2).length === 2){ const k = dist2() / E2.pinch.d, z = Math.max(0.25, Math.min(20, E2.pinch.z * k)), m = mid2(), r = E2.view.getBoundingClientRect(); E2.ox = m[0] - r.left - (E2.pinch.cx - r.left - E2.pinch.ox) * z / E2.pinch.z; E2.oy = m[1] - r.top - (E2.pinch.cy - r.top - E2.pinch.oy) * z / E2.pinch.z; E2.zoom = z; draw2(); return; }
     if (E2.pan){ E2.ox = E2.pan.ox + e.clientX - E2.pan.x; E2.oy = E2.pan.oy + e.clientY - E2.pan.y; draw2(); return; }
     if (E2.painting) paint(tileAtPt(e.clientX, e.clientY)); }
   function pu(e){ delete ptr2[e.pointerId]; if (Object.keys(ptr2).length < 2) E2.pinch = null; if (!Object.keys(ptr2).length){ E2.pan = null; if (E2.painting){ E2.painting = false; saveProj(); } } }
@@ -16580,7 +16957,7 @@ window.G3D_SRC(window.STUDIO);
       if (e.type === "zone"){ x.fillStyle = "rgba(34,211,238,.18)"; x.fillRect(px, py, (e.w || 1) * 16, (e.h || 1) * 16); x.strokeStyle = "#22d3ee"; x.strokeRect(px, py, (e.w || 1) * 16, (e.h || 1) * 16); }
       if (e.type === "start"){ x.fillStyle = "rgba(34,197,94,.5)"; x.fillRect(px + 2, py + 2, 12, 12); x.fillStyle = "#fff"; x.font = "bold 10px sans-serif"; x.textAlign = "center"; x.fillText("▶", px + 8, py + 12); } });
     if (P.start && P.start.map === m.id && !m.ents.some(function(e){ return e.type === "start"; })){ x.fillStyle = "rgba(34,197,94,.5)"; x.fillRect(P.start.x * 16 + 2, P.start.y * 16 + 2, 12, 12); } }
-  function zoomBy(d){ const r = E2.view.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2, z0 = E2.zoom, z = Math.max(0.75, Math.min(8, z0 * (d > 0 ? 1.25 : 0.8))); E2.ox = cx - (cx - E2.ox) * z / z0; E2.oy = cy - (cy - E2.oy) * z / z0; E2.zoom = z; draw2(); }
+  function zoomBy(d){ const r = E2.view.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2, z0 = E2.zoom, z = Math.max(0.25, Math.min(20, z0 * (d > 0 ? 1.25 : 0.8))); E2.ox = cx - (cx - E2.ox) * z / z0; E2.oy = cy - (cy - E2.oy) * z / z0; E2.zoom = z; draw2(); }
   function m2click(e){ const b = e.target.closest("[data-m2]"); if (!b) return; const k = b.getAttribute("data-m2");
     if (k === "back"){ closeMap2D(); V.screen = "proj"; P.steps.edited = true; P.th = thumbOf(P); saveProj(); render(); return; }
     if (k === "play"){ saveProj(true); P.plays = (P.plays || 0) + 1; play(P); return; }
@@ -17737,8 +18114,9 @@ window.G3D_SRC(window.STUDIO);
         if (S2.mode === "pose"){ let lb = g0.jt; if (!lb){ const hit = R.pick(A.scene, A.cam, e.clientX, e.clientY, null); if (hit && hit.idx != null && A.map[hit.idx]) lb = A.map[hit.idx]; }
           if (lb){ S2.limb = lb; const c = cur(X), p = poseAt(c, S2.t); g0.pose = (p[S2.limb] || [0,0,0,1]).slice(); draw(); } } }
       else if (pts.size === 2){ const a = Array.from(pts.values()); g0 = { pinch:Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), d:A.cam.d }; } });
+    view.addEventListener("wheel", function(e){ e.preventDefault(); A.cam.d = Math.max(0.25, Math.min(80, A.cam.d * Math.exp(e.deltaY * 0.0012))); draw(); }, { passive:false });
     view.addEventListener("pointermove", function(e){ if (!pts.has(e.pointerId) || !g0) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-      if (g0.pinch){ const a = Array.from(pts.values()); if (a.length < 2) return; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); A.cam.d = Math.max(1.2, Math.min(14, g0.d * g0.pinch / Math.max(20, d))); draw(); return; }
+      if (g0.pinch){ const a = Array.from(pts.values()); if (a.length < 2) return; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); A.cam.d = Math.max(0.25, Math.min(80, g0.d * g0.pinch / Math.max(20, d))); draw(); return; }
       const dx = e.clientX - g0.x, dy = e.clientY - g0.y; if (Math.hypot(dx, dy) > 4) g0.moved = true;
       if (g0.pose){ const S2 = X.V.an, v = g0.pose.slice(), fine = (S2.step || 5) <= 1 ? 0.35 : 0.8; v[0] = Math.max(-180, Math.min(180, Math.round(g0.pose[0] + dy * fine))); v[2] = Math.max(-180, Math.min(180, Math.round(g0.pose[2] - dx * fine))); setLimb(X, S2.limb, v, true); draw(); return; }
       A.cam.yaw = g0.yaw - dx * 0.01; A.cam.pitch = Math.max(-0.2, Math.min(1.3, g0.pitch + dy * 0.008)); draw(); });
@@ -18314,7 +18692,7 @@ window.G3D_SRC(window.STUDIO);
       case "brush": UI.brush = +k; chrome(); return;
       case "fillm": UI.fill = !UI.fill; chrome(); return;
       case "mx": UI.mx = !UI.mx; chrome(); return; case "my": UI.my = !UI.my; chrome(); return; case "grid": UI.grid = !UI.grid; chrome(); return;
-      case "zoom": UI.zoom = Math.max(0.5, Math.min(4, UI.zoom + (+k > 0 ? 0.5 : -0.5))); layout(); return;
+      case "zoom": UI.zoom = Math.max(0.25, Math.min(24, UI.zoom * (+k > 0 ? 1.5 : 1 / 1.5))); layout(); return;
       case "anim": D.anim = !D.anim; if (D.anim && D.frames.length < 2) D.frames.push(new Uint8ClampedArray(D.frames[0])); if (!D.anim) D.fi = 0; chrome(); schedSave(); return;
       case "frame": D.fi = +k; chrome(); return;
       case "copyframe": push(); D.frames[1].set(D.frames[0]); D.fi = 1; chrome(); schedSave(); return;
