@@ -23427,7 +23427,9 @@ function renderView(){
   if (!COURS.length){ $view.innerHTML = '<div class="card"><h2 class="h-sec">Cours introuvables</h2><p class="muted">Les fichiers de cours ne se sont pas chargés. Recharge la page.</p></div>'; return; }
   const fn = { parcours:viewParcours, cours:viewCours, labo:viewLabo, reviser:viewReviser, profil:viewProfil }[UI.tab] || viewParcours;
   const sw0 = $view.querySelector(".switch"), swx = sw0 ? sw0.scrollLeft : null;
-  $view.innerHTML = fn();
+  /* Si une page plante, on affiche un message au lieu de laisser l'ancienne page (sinon l'onglet du bas ne correspond plus à ce qu'on voit) */
+  let html; try { html = fn(); } catch(e){ console.error(e); html = '<div class="card stack"><h2 class="h-sec">Oups, cette page n\'a pas pu s\'afficher</h2><p class="muted">Ce n\'est pas ta progression : elle est intacte. Envoie une capture de ce message pour que le bug soit corrigé.</p><p class="muted" style="font-size:12px;font-family:var(--font-m)">' + esc(String(e && e.message || e)).slice(0, 300) + '</p><button type="button" class="btn ghost" onclick="document.getElementById(\'tab-parcours\').click()">Revenir au Parcours</button></div>'; }
+  $view.innerHTML = html;
   wrapTables($view);
   const sw = $view.querySelector(".switch");
   if (sw){
@@ -23577,7 +23579,7 @@ function viewProfil(){
   const mx7 = Math.max(S.mpd, Math.max.apply(null, days7.map(function(x){ return x[1]; })));
   const nLess = Object.keys(S.tr).filter(function(k){ return S.tr[k].r || S.tr[k].s; }).length;
   h += '<div class="card stack" style="gap:10px"><b>Ton suivi</b><div class="tiles">' +
-    '<div class="tile hl"><div class="v">' + fmtSec(today) + '</div><div class="k">aujourd\'hui (objectif ' + (S.mpd < 60 ? S.mpd + " min" : S.String(mpd / 60).replace(".", ",") + " h") + ")</div></div>" +
+    '<div class="tile hl"><div class="v">' + fmtSec(today) + '</div><div class="k">aujourd\'hui (objectif ' + (S.mpd < 60 ? S.mpd + " min" : String(S.mpd / 60).replace(".", ",") + " h") + ")</div></div>" +
     '<div class="tile"><div class="v">' + fmtSec(wk) + '</div><div class="k">ces 7 derniers jours</div></div>' +
     '<div class="tile"><div class="v">' + fmtSec(S.secs) + '</div><div class="k">au total</div></div>' +
     '<div class="tile"><div class="v">' + nLess + "/" + TOTAL_L + '</div><div class="k">leçons déjà étudiées</div></div></div>' +
