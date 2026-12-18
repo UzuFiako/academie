@@ -24501,7 +24501,7 @@ window.G3D_SRC(window.STUDIO);
 </script>
 <script>
 /* cours/studio-pixel.js */
-/* Studio Pixel art : dessine des sprites et des tuiles (16×16 à 64×64), transforme une photo en pixel art,
+/* Studio Pixel art : dessine des sprites et des tuiles (8×8 à 128×128), transforme une photo en pixel art,
    garde tout dans « Ma collection » (IndexedDB) et l'envoie au Studio de jeu 2D (tuiles, décors, grands décors, personnages). */
 (function(){
   "use strict";
@@ -24566,7 +24566,7 @@ window.G3D_SRC(window.STUDIO);
     nature:{ n:"Nature", c:["#1b2a1a","#2d4a2b","#3f7a3a","#5bb04f","#9bd66f","#d4e8a0","#4a3426","#7a5a3a","#b58a55","#e0c08a","#1e4a7a","#2f80d6","#7cc0ff","#e8f4ff","#8d9199","#d9d9d9"] },
     nuit:{ n:"Nuit", c:["#05060d","#0b1020","#1a1f3a","#2b2f5a","#44418f","#6c5ce7","#a29bfe","#dcd6ff","#3b0f3b","#7a1f5c","#c2185b","#ff6b9d","#0f3a4a","#1e7a8a","#4dd0e1","#e0f7fa"] }
   };
-  const SIZES = [[8, 8], [16, 16], [32, 16], [16, 32], [32, 32], [48, 48], [64, 64]];
+  const SIZES = [[8, 8], [16, 16], [32, 16], [16, 32], [32, 32], [48, 48], [64, 64], [96, 96], [128, 128]];
   const DEFC = [34, 197, 94, 255];
 
   /* ---------- Données ---------- */
@@ -24682,7 +24682,7 @@ window.G3D_SRC(window.STUDIO);
       (UI.recent.length ? '<div class="px-sw" style="margin-bottom:5px">' + UI.recent.map(function(c){ return '<button type="button" data-a="sw" data-c="' + c + '" style="background:' + c + '"></button>'; }).join("") + "</div>" : "") +
       '<div class="px-sw">' + P.c.map(function(c){ return '<button type="button" class="' + (toHex(cur) === c.toLowerCase() ? "on" : "") + '" data-a="sw" data-c="' + c + '" style="background:' + c + '"></button>'; }).join("") + "</div>";
     const u = root.querySelector("#px-undo"), r = root.querySelector("#px-redo"); if (u) u.disabled = !hist.length; if (r) r.disabled = !fut.length;
-    const st = root.querySelector(".px-stage"); if (st) st.style.touchAction = UI.tool === "hand" ? "auto" : "none";
+    const st = root.querySelector(".px-stage"); if (st) st.style.touchAction = UI.tool === "hand" ? "pan-x pan-y" : "none"; root.querySelectorAll(".px-wrap,#px-cv").forEach(function(el){ el.style.touchAction = UI.tool === "hand" ? "pan-x pan-y" : "none"; });
     redraw();
   }
   function openEditor(d){
@@ -24774,7 +24774,7 @@ window.G3D_SRC(window.STUDIO);
     const draw = function(){ root.innerHTML = '<div class="px-root"><div class="px-top"><button type="button" class="px-ib" data-a="home" aria-label="Retour">' + ST.icon("back") + '</button><h2>🖼 Photo → pixel art</h2></div><div class="px-home">' +
       (CV.img ? '<div class="px-card"><div class="px-cv-wrap"><canvas id="px-res" width="32" height="32" style="width:100%;max-width:340px"></canvas><span id="px-resinfo" class="px-f" style="opacity:.75"></span></div></div>' : '<div class="px-card"><h3>Choisis une image</h3><p>Prends une photo ou choisis une image de ta galerie : elle sera réduite et limitée à peu de couleurs, comme un vrai pixel art. Un sujet simple sur fond uni donne le meilleur résultat.</p></div>') +
       '<div class="px-card"><div class="px-row"><button type="button" class="px-b pri" data-a="pickimg">📷 ' + (CV.img ? "Changer d'image" : "Choisir une image") + '</button></div>' +
-      '<div class="px-f">Taille du dessin</div><div class="px-row">' + [16, 32, 48, 64].map(function(s){ return '<button type="button" class="px-b sm' + (CV.size === s ? " on" : "") + '" data-a="cvset" data-f="size" data-v="' + s + '">' + s + " px</button>"; }).join("") + "</div>" +
+      '<div class="px-f">Taille du dessin</div><div class="px-row">' + [16, 32, 48, 64, 96, 128].map(function(s){ return '<button type="button" class="px-b sm' + (CV.size === s ? " on" : "") + '" data-a="cvset" data-f="size" data-v="' + s + '">' + s + " px</button>"; }).join("") + "</div>" +
       '<div class="px-f">Cadrage</div><div class="px-row"><button type="button" class="px-b sm' + (CV.fit === "cover" ? " on" : "") + '" data-a="cvset" data-f="fit" data-v="cover">Remplir (recadre)</button><button type="button" class="px-b sm' + (CV.fit === "contain" ? " on" : "") + '" data-a="cvset" data-f="fit" data-v="contain">Image entière</button></div>' +
       '<div class="px-f">Nombre de couleurs</div><div class="px-row">' + [4, 8, 16, 32].map(function(s){ return '<button type="button" class="px-b sm' + (!CV.palette && CV.colors === s ? " on" : "") + '" data-a="cvset" data-f="colors" data-v="' + s + '">' + s + "</button>"; }).join("") + '</div><div class="px-f">Ou une palette célèbre</div><div class="px-row">' + ["pico", "gb", "nature", "nuit"].map(function(k){ return '<button type="button" class="px-b sm' + (CV.palette === k ? " on" : "") + '" data-a="cvset" data-f="palette" data-v="' + k + '">' + PALS[k].n + "</button>"; }).join("") + "</div>" +
       '<div class="px-f">Tramage (donne de la texture)</div><div class="px-row">' + [["none", "Aucun"], ["bayer", "Trame"], ["fs", "Dégradé"]].map(function(q){ return '<button type="button" class="px-b sm' + (CV.dither === q[0] ? " on" : "") + '" data-a="cvset" data-f="dither" data-v="' + q[0] + '">' + q[1] + "</button>"; }).join("") + '</div><div class="px-row"><button type="button" class="px-b sm' + (CV.nobg ? " on" : "") + '" data-a="cvtog" data-f="nobg">✂ Enlever le fond</button><button type="button" class="px-b sm' + (CV.contrast ? " on" : "") + '" data-a="cvtog" data-f="contrast">◐ Plus de contraste</button><button type="button" class="px-b sm' + (CV.square ? " on" : "") + '" data-a="cvtog" data-f="square">▢ Carré</button></div>' +
@@ -24789,7 +24789,7 @@ window.G3D_SRC(window.STUDIO);
     const b = e.target.closest("[data-a]"); if (!b || b.tagName === "INPUT") return; const a = b.getAttribute("data-a"), k = b.getAttribute("data-k");
     switch (a){
       case "new": { const d = newDoc(+b.getAttribute("data-w"), +b.getAttribute("data-h")); UI.recent = UI.recent || []; openEditor(d); return; }
-      case "newc": ST.ask("Taille du dessin", [{ k:"w", l:"Largeur (4 à 64)", v:24, type:"number" }, { k:"h", l:"Hauteur (4 à 64)", v:24, type:"number" }], function(v){ const w = Math.max(4, Math.min(64, +v.w || 16)), h = Math.max(4, Math.min(64, +v.h || 16)); openEditor(newDoc(w, h)); }); return;
+      case "newc": ST.ask("Taille du dessin", [{ k:"w", l:"Largeur (4 à 128)", v:24, type:"number" }, { k:"h", l:"Hauteur (4 à 128)", v:24, type:"number" }], function(v){ const w = Math.max(4, Math.min(128, +v.w || 16)), h = Math.max(4, Math.min(128, +v.h || 16)); openEditor(newDoc(w, h)); }); return;
       case "resume": ST.idb.get("pix:cur").then(function(o){ if (o && o.w) openEditor(unpack(o)); }); return;
       case "open": LIB.get(b.getAttribute("data-id")).then(function(o){ if (o) openEditor(unpack(o)); else ST.toast("Introuvable."); }); return;
       case "tutos": pTutos(); return;
